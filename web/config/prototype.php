@@ -50,4 +50,22 @@ return [
     'notifications' => [
         ['id' => 'NOT-001', 'user_id' => 'user-raka', 'type' => 'sla', 'title' => 'SLA task mendekati batas', 'read' => false, 'task_id' => 'TSK-26002'],
     ],
+    'personas' => [
+        ['name' => 'Pelaksana', 'slug' => 'pelaksana', 'type' => 'internal', 'icon' => 'engineering', 'user' => 'Raka Pratama', 'destination' => '/dashboard'],
+        ['name' => 'Koordinator', 'slug' => 'koordinator', 'type' => 'internal', 'icon' => 'groups', 'user' => 'Sari Wulandari', 'destination' => '/dashboard/team'],
+        ['name' => 'Approver', 'slug' => 'approver', 'type' => 'internal', 'icon' => 'approval', 'user' => 'Sari Wulandari', 'destination' => '/dashboard/approvals'],
+        ['name' => 'Manajemen', 'slug' => 'manajemen', 'type' => 'internal', 'icon' => 'monitoring', 'user' => 'Dimas Aditya', 'destination' => '/dashboard/management'],
+        ['name' => 'Admin', 'slug' => 'admin', 'type' => 'internal', 'icon' => 'admin_panel_settings', 'user' => 'Nadia Putri', 'destination' => '/dashboard/team'],
+        ['name' => 'Vendor', 'slug' => 'vendor', 'type' => 'external', 'icon' => 'handyman', 'user' => 'Bima Santoso', 'destination' => '/dashboard'],
+    ],
+    'scopes' => [
+        ['name' => 'Diri sendiri', 'path' => 'PLN / Unit Distribusi / Area Barat / Raka Pratama', 'role' => 'Pelaksana', 'until' => 'Permanen', 'state' => 'active'],
+        ['name' => 'Tim Operasi Lapangan', 'path' => 'PLN / Unit Distribusi / Area Barat / Tim Operasi Lapangan', 'role' => 'Koordinator', 'until' => '31 Desember 2026', 'state' => 'active'],
+        ['name' => 'Assignment Vendor', 'path' => 'PT Mitra Energi Nusantara / TSK-26007', 'role' => 'Vendor', 'until' => '30 Juli 2026', 'state' => 'expired'],
+    ],
+    'dashboard' => [
+        'personal' => ['active' => 4, 'today' => 2, 'overdue' => 1, 'action' => 2, 'sla_risk' => 2, 'offline' => 1],
+        'team' => ['unassigned' => 3, 'critical' => 2, 'sla_risk' => 4, 'stale' => 5, 'blocked' => 2, 'approval' => 3],
+        'management' => ['active' => 128, 'completed' => 342, 'on_time' => '91%', 'sla' => '94%', 'response' => '18 menit', 'resolution' => '7,4 jam'],
+    ],
 ];

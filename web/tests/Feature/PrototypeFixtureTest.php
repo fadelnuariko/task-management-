@@ -12,7 +12,7 @@ class PrototypeFixtureTest extends TestCase
 
         $this->assertIsArray($fixture);
         $this->assertSame(
-            ['organizations', 'units', 'teams', 'users', 'vendors', 'tasks', 'subtasks', 'comments', 'updates', 'files', 'approvals', 'sla', 'notifications'],
+            ['organizations', 'units', 'teams', 'users', 'vendors', 'tasks', 'subtasks', 'comments', 'updates', 'files', 'approvals', 'sla', 'notifications', 'personas', 'scopes', 'dashboard'],
             array_keys($fixture),
         );
 

@@ -85,7 +85,7 @@ class PrototypeRouteTest extends TestCase
         $response = $this->get(route('prototype.mobile'));
 
         $response->assertOk()
-            ->assertViewIs('mobile.foundation')
+            ->assertViewIs('mobile.flow')
             ->assertSee('data-mobile-shell', false)
             ->assertSee('data-bottom-navigation', false)
             ->assertSee('Beranda')
@@ -94,8 +94,8 @@ class PrototypeRouteTest extends TestCase
             ->assertSee('Notifikasi')
             ->assertSee('Profil')
             ->assertSee('Online')
-            ->assertSee('Offline')
-            ->assertSee('Menyinkronkan')
-            ->assertSee('Sinkronisasi gagal');
+            ->assertSee('Pending sync')
+            ->assertSee('/mobile/sync', false)
+            ->assertDontSee('href="#"', false);
     }
 }

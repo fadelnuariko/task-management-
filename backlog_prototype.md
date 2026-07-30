@@ -132,65 +132,76 @@ Semua layar utama wajib diverifikasi pada `390 × 844` dan `1440 × 900`. Shell 
 
 **Route:** `/login`
 
-- [ ] Login internal PLN.
-- [ ] Login stakeholder eksternal.
-- [ ] Selector persona demo: pelaksana, koordinator, approver, manajemen, admin, vendor.
-- [ ] State invalid, locked/inactive, loading, dan bantuan akses.
-- [ ] Tidak meminta atau menyimpan kredensial nyata.
+- [x] Login internal PLN.
+- [x] Login stakeholder eksternal.
+- [x] Selector persona demo: pelaksana, koordinator, approver, manajemen, admin, vendor.
+- [x] State invalid, locked/inactive, loading, dan bantuan akses.
+- [x] Tidak meminta atau menyimpan kredensial nyata.
 
 ## B2. Pemilihan scope aktif
 
 **Route:** `/select-scope`
 
-- [ ] Pilih organisasi, unit, tim, atau assignment aktif.
-- [ ] Tampilkan role dan masa berlaku scope.
-- [ ] Hierarki organisasi mudah dipahami tanpa hardcode level PLN.
-- [ ] State satu scope, banyak scope, dan akses kedaluwarsa.
+- [x] Pilih organisasi, unit, tim, atau assignment aktif.
+- [x] Tampilkan role dan masa berlaku scope.
+- [x] Hierarki organisasi mudah dipahami tanpa hardcode level PLN.
+- [x] State satu scope, banyak scope, dan akses kedaluwarsa.
 
 ## B3. Dashboard Saya
 
 **Route:** `/dashboard`
 
-- [ ] Task aktif, hari ini, overdue, menunggu tindakan, dan mendekati SLA.
-- [ ] Bukti belum lengkap dan update progres jatuh tempo.
-- [ ] Subtask pribadi.
-- [ ] Notifikasi terbaru.
-- [ ] Status antrean offline.
-- [ ] Quick action relevan tanpa memenuhi layar.
+- [x] Task aktif, hari ini, overdue, menunggu tindakan, dan mendekati SLA.
+- [x] Bukti belum lengkap dan update progres jatuh tempo.
+- [x] Subtask pribadi.
+- [x] Notifikasi terbaru.
+- [x] Status antrean offline.
+- [x] Quick action relevan tanpa memenuhi layar.
 
 ## B4. Dashboard Tim/Unit
 
 **Route:** `/dashboard/team`
 
-- [ ] Task tanpa PIC.
-- [ ] Distribusi status/prioritas.
-- [ ] Task kritis dan SLA risk.
-- [ ] Beban kerja anggota.
-- [ ] Task tanpa update terbaru.
-- [ ] Kendala, approval tertunda, distribusi internal/vendor.
-- [ ] Filter unit, tim, periode, kategori, dan prioritas.
+- [x] Task tanpa PIC.
+- [x] Distribusi status/prioritas.
+- [x] Task kritis dan SLA risk.
+- [x] Beban kerja anggota.
+- [x] Task tanpa update terbaru.
+- [x] Kendala, approval tertunda, distribusi internal/vendor.
+- [x] Filter unit, tim, periode, kategori, dan prioritas.
 
 ## B5. Dashboard Manajemen
 
 **Route:** `/dashboard/management`
 
-- [ ] Total aktif/selesai dan ketepatan waktu.
-- [ ] Kepatuhan SLA.
-- [ ] Tren task masuk versus selesai.
-- [ ] Backlog, task kritis, dan unit berisiko.
-- [ ] Waktu respons/penyelesaian.
-- [ ] Jenis pekerjaan dominan.
-- [ ] Peta wilayah sebagai visual statis yang accessible.
-- [ ] Drill-down organisasi dinamis.
+- [x] Total aktif/selesai dan ketepatan waktu.
+- [x] Kepatuhan SLA.
+- [x] Tren task masuk versus selesai.
+- [x] Backlog, task kritis, dan unit berisiko.
+- [x] Waktu respons/penyelesaian.
+- [x] Jenis pekerjaan dominan.
+- [x] Peta wilayah sebagai visual statis yang accessible.
+- [x] Drill-down organisasi dinamis.
 
 ## B6. Dashboard Approval
 
 **Route:** `/dashboard/approvals`
 
-- [ ] Queue approval berdasarkan prioritas, umur, dan SLA.
-- [ ] Bukti yang harus diperiksa.
-- [ ] Riwayat revisi.
-- [ ] Aksi review yang menuju detail approval.
+- [x] Queue approval berdasarkan prioritas, umur, dan SLA.
+- [x] Bukti yang harus diperiksa.
+- [x] Riwayat revisi.
+- [x] Aksi review yang menuju detail approval.
+
+### Verifikasi Fase B
+
+- [x] Seluruh route merespons HTTP 200 dan memenuhi acceptance test.
+- [x] Login, scope, dashboard, queue approval, dan review approval browser-verified melalui Cloudflare Tunnel.
+- [x] Alur persona melewati pemilihan scope; tab internal/eksternal memfilter persona secara operabel.
+- [x] Queue approval menuju detail review nyata dengan bukti, riwayat, checklist, dan keputusan simulasi.
+- [x] Tidak ada page-level horizontal overflow; tabel approval scroll internal.
+- [x] Active navigation, accessible map, Google Material Symbols, focus, dan touch target terverifikasi.
+- [x] Fase B mobile terhubung: login persona, pemilihan scope, beranda, approval, notifikasi, profil, serta handoff mobile/web.
+- [x] Build lulus; suite terbaru 29 test dengan 698 assertion lulus.
 
 ---
 
@@ -200,106 +211,118 @@ Semua layar utama wajib diverifikasi pada `390 × 844` dan `1440 × 900`. Shell 
 
 **Route:** `/tasks`
 
-- [ ] Tab: Saya, Tim, Unit, Dibuat Saya, Dipantau.
-- [ ] Desktop table dan mobile cards.
-- [ ] Search serta filter status, jenis, prioritas, unit, owner, SLA, approval, bukti, vendor, dan periode.
-- [ ] Saved-filter visual.
-- [ ] Sorting dan pagination statis.
-- [ ] Bulk selection visual untuk web.
-- [ ] State loading, empty, error, offline cache, dan unauthorized.
+- [x] Tab: Saya, Tim, Unit, Dibuat Saya, Dipantau.
+- [x] Desktop table dan mobile cards.
+- [x] Search serta filter status, jenis, prioritas, unit, owner, SLA, approval, bukti, vendor, dan periode.
+- [x] Saved-filter visual.
+- [x] Sorting dan pagination statis.
+- [x] Bulk selection visual untuk web.
+- [x] State loading, empty, error, offline cache, dan unauthorized.
 
 ## C2. Antrean unit/tim
 
 **Route:** `/tasks/inbox`
 
-- [ ] Task baru untuk unit/tim.
-- [ ] Terima, klaim, disposisi, tolak/kembalikan, alihkan, dan delegasi sementara.
-- [ ] Dialog alasan wajib untuk tolak atau pengalihan.
-- [ ] Owner aktif menjadi jelas setelah aksi simulasi.
+- [x] Task baru untuk unit/tim.
+- [x] Terima, klaim, disposisi, tolak/kembalikan, alihkan, dan delegasi sementara.
+- [x] Dialog alasan wajib untuk tolak atau pengalihan.
+- [x] Owner aktif menjadi jelas setelah aksi simulasi.
 
 ## C3. Buat task
 
 **Route:** `/tasks/create`
 
-- [ ] Pilih manual atau template.
-- [ ] Judul, deskripsi, tujuan, output, kategori.
-- [ ] Target individu, tim, atau unit.
-- [ ] Owner, koordinator, kolaborator, observer.
-- [ ] Unit/wilayah/proyek/aset/kontrak/lokasi opsional.
-- [ ] Prioritas manual, terhitung, hybrid, dan alasan override.
-- [ ] Jadwal sekali atau berulang fleksibel.
-- [ ] Deadline, kalender SLA, dan eskalasi.
-- [ ] Persyaratan bukti per tahap.
-- [ ] Approval tanpa/tunggal/bertingkat.
-- [ ] Klasifikasi akses dan visibilitas eksternal.
-- [ ] Preview sebelum ditugaskan.
-- [ ] Validasi, loading, error, dan draft visual.
+- [x] Pilih manual atau template.
+- [x] Judul, deskripsi, tujuan, output, kategori.
+- [x] Target individu, tim, atau unit.
+- [x] Owner, koordinator, kolaborator, observer.
+- [x] Unit/wilayah/proyek/aset/kontrak/lokasi opsional.
+- [x] Prioritas manual, terhitung, hybrid, dan alasan override.
+- [x] Jadwal sekali atau berulang fleksibel.
+- [x] Deadline, kalender SLA, dan eskalasi.
+- [x] Persyaratan bukti per tahap.
+- [x] Approval tanpa/tunggal/bertingkat.
+- [x] Klasifikasi akses dan visibilitas eksternal.
+- [x] Preview sebelum ditugaskan.
+- [x] Validasi, loading, error, dan draft visual.
 
 ## C4. Detail task — overview
 
 **Route:** `/tasks/{id}`
 
-- [ ] Header: ID, status, prioritas, SLA, owner, target, klasifikasi.
-- [ ] Tujuan, output, deskripsi, konteks opsional.
-- [ ] Peserta dan tanggung jawab.
-- [ ] Ringkasan progres, deadline, checklist, subtask, bukti, approval.
-- [ ] Aksi sesuai persona dan lifecycle.
-- [ ] Label overdue, blocked, paused, external, dan offline-pending.
-- [ ] Mobile sticky primary action aman.
+- [x] Header: ID, status, prioritas, SLA, owner, target, klasifikasi.
+- [x] Tujuan, output, deskripsi, konteks opsional.
+- [x] Peserta dan tanggung jawab.
+- [x] Ringkasan progres, deadline, checklist, subtask, bukti, approval.
+- [x] Aksi sesuai persona dan lifecycle.
+- [x] Label overdue, blocked, paused, external, dan offline-pending.
+- [x] Mobile sticky primary action aman.
 
 ## C5. Detail task — timeline dan komentar
 
 **Route:** `/tasks/{id}/activity`
 
-- [ ] Feed terpadu membedakan update pekerjaan, komentar, dan aktivitas sistem.
-- [ ] Buat update bebas atau structured: progres, capaian, kendala, rencana, bantuan.
-- [ ] Komentar thread, reply, mention, attachment, reaction, decision marker.
-- [ ] Visibilitas: semua peserta, internal PLN, approver.
-- [ ] Edit marker; aktivitas sistem tidak mempunyai edit/delete.
-- [ ] Filter jenis aktivitas.
+- [x] Feed terpadu membedakan update pekerjaan, komentar, dan aktivitas sistem.
+- [x] Buat update bebas atau structured: progres, capaian, kendala, rencana, bantuan.
+- [x] Komentar thread, reply, mention, attachment, reaction, decision marker.
+- [x] Visibilitas: semua peserta, internal PLN, approver.
+- [x] Edit marker; aktivitas sistem tidak mempunyai edit/delete.
+- [x] Filter jenis aktivitas.
 
 ## C6. Detail task — subtask dan checklist
 
 **Route:** `/tasks/{id}/work-items`
 
-- [ ] Daftar subtask berurutan tanpa dependency graph.
-- [ ] PIC, kolaborator, status, deadline, prioritas, bukti, approval.
-- [ ] Tambah/edit/reorder simulasi.
-- [ ] Checklist wajib dan opsional.
-- [ ] Progres induk manual, otomatis, dan berbobot sebagai variasi fixture.
-- [ ] Penjelasan kenapa task induk belum dapat selesai.
+- [x] Daftar subtask berurutan tanpa dependency graph.
+- [x] PIC, kolaborator, status, deadline, prioritas, bukti, approval.
+- [x] Tambah/edit/reorder simulasi.
+- [x] Checklist wajib dan opsional.
+- [x] Progres induk manual, otomatis, dan berbobot sebagai variasi fixture.
+- [x] Penjelasan kenapa task induk belum dapat selesai.
 
 ## C7. Detail task — bukti dan file
 
 **Route:** `/tasks/{id}/evidence`
 
-- [ ] Persyaratan bukti per tahap dan progress kelengkapan.
-- [ ] Foto, video, audio, PDF, dokumen, spreadsheet, arsip, form, tanda tangan, file teknis.
-- [ ] Preview format aman; state format tidak dapat dipreview.
-- [ ] Metadata: pengunggah, waktu, lokasi, ukuran, hash/integrity visual, visibilitas.
-- [ ] State upload, scanning, aman, karantina, gagal, dan retry.
-- [ ] Permintaan bukti tambahan dan penolakan bukti dengan alasan.
+- [x] Persyaratan bukti per tahap dan progress kelengkapan.
+- [x] Foto, video, audio, PDF, dokumen, spreadsheet, arsip, form, tanda tangan, file teknis.
+- [x] Preview format aman; state format tidak dapat dipreview.
+- [x] Metadata: pengunggah, waktu, lokasi, ukuran, hash/integrity visual, visibilitas.
+- [x] State upload, scanning, aman, karantina, gagal, dan retry.
+- [x] Permintaan bukti tambahan dan penolakan bukti dengan alasan.
 
 ## C8. Detail task — SLA dan riwayat perubahan
 
 **Route:** `/tasks/{id}/sla`
 
-- [ ] Timeline penerimaan, respons, mulai, update, selesai, approval, revisi.
-- [ ] Kalender kerja/24×7 dan pause/resume beralasan.
-- [ ] Tahap pengingat 75%, 90%, 100%, 120% sebagai contoh configurable.
-- [ ] Target eskalasi dinamis.
-- [ ] Riwayat perubahan deadline, owner, PIC, prioritas, SLA, scope, dan persyaratan.
-- [ ] Nilai sebelum/sesudah, actor, timestamp, alasan.
+- [x] Timeline penerimaan, respons, mulai, update, selesai, approval, revisi.
+- [x] Kalender kerja/24×7 dan pause/resume beralasan.
+- [x] Tahap pengingat 75%, 90%, 100%, 120% sebagai contoh configurable.
+- [x] Target eskalasi dinamis.
+- [x] Riwayat perubahan deadline, owner, PIC, prioritas, SLA, scope, dan persyaratan.
+- [x] Nilai sebelum/sesudah, actor, timestamp, alasan.
 
 ## C9. Penyelesaian task
 
 **Route:** `/tasks/{id}/complete`
 
-- [ ] Ringkasan persyaratan selesai.
-- [ ] Blocker: subtask, checklist, bukti, atau approval belum lengkap.
-- [ ] Mode langsung selesai.
-- [ ] Mode ajukan approval.
-- [ ] Konfirmasi dan hasil simulasi.
+- [x] Ringkasan persyaratan selesai.
+- [x] Blocker: subtask, checklist, bukti, atau approval belum lengkap.
+- [x] Mode langsung selesai.
+- [x] Mode ajukan approval.
+- [x] Konfirmasi dan hasil simulasi.
+
+### Verifikasi Fase C
+
+- [x] Seluruh sembilan route Fase C merespons HTTP 200 dan memenuhi acceptance test.
+- [x] Daftar, overview, inbox, bukti, dan SLA browser-verified melalui Cloudflare Tunnel.
+- [x] Desktop table, mobile card breakpoint, sticky mobile action, dialog alasan, dan internal table scroll terverifikasi.
+- [x] Tidak ada page-level horizontal overflow; active navigation dan Google Material Symbols valid.
+- [x] Seluruh navigasi Fase C bebas dead-link; daftar, inbox, builder, activity, dan completion terhubung end-to-end.
+- [x] Search, bulk selection, sorting, saved-filter feedback, segmented controls, activity filters, assignment feedback, dan dialog alasan berfungsi.
+- [x] Fase C mobile terhubung: list, detail, update offline, work items, bukti kamera/file, activity, SLA, completion, approval, dan sync center.
+- [x] Seluruh mobile task menyediakan handoff konsisten ke detail/audit web terkait.
+- [x] Build lulus; suite terbaru 29 test dengan 698 assertion lulus.
 
 ---
 
