@@ -355,6 +355,68 @@ all('[data-mobile-notification-filter]').forEach((button) => button.addEventList
 all('[data-mobile-notification-read]').forEach((button) => button.addEventListener('click', () => { button.closest('[data-mobile-notification-row]').classList.toggle('unread'); syncMobileUnread(); }));
 all('[data-mobile-mark-read]').forEach((button) => button.addEventListener('click', () => { mobileNotificationRows.forEach((row) => row.classList.remove('unread')); syncMobileUnread(); }));
 
+const adminDialog = one('[data-admin-dialog]');
+const adminSave = one('[data-admin-save]'), adminDiscard = one('[data-admin-discard]'), adminSaveStatus = one('[data-admin-save-status]');
+const setAdminDirty = (dirty) => {
+    if (!adminSave) return;
+    adminSave.disabled = !dirty;
+    adminDiscard.disabled = !dirty;
+    adminSaveStatus.textContent = dirty ? 'Perubahan belum disimpan' : 'Tidak ada perubahan';
+    one('[data-admin-savebar]')?.classList.toggle('dirty', dirty);
+};
+all('.admin-panel input, .admin-panel select, .admin-panel textarea').forEach((control) => control.addEventListener('change', () => setAdminDirty(true)));
+adminSave?.addEventListener('click', () => { setAdminDirty(false); adminSaveStatus.textContent = 'Simulasi tersimpan · baru saja'; });
+adminDiscard?.addEventListener('click', () => { setAdminDirty(false); });
+all('[data-open-admin-dialog], [data-admin-action]').forEach((button) => button.addEventListener('click', () => {
+    if (button.closest('[data-admin-dialog]') || !adminDialog) return;
+    adminDialog.hidden = false;
+    one('input', adminDialog)?.focus();
+}));
+one('[data-close-admin-dialog]')?.addEventListener('click', () => { adminDialog.hidden = true; });
+one('[data-save-admin-dialog]')?.addEventListener('click', () => {
+    adminDialog.hidden = true;
+    const toast = one('[data-component="toast"]');
+    if (toast) { toast.hidden = false; one('strong', toast).textContent = 'Simulasi tersimpan'; one('span', toast).textContent = 'Tidak ada data persisten yang diubah.'; setTimeout(() => { toast.hidden = true; }, 2400); }
+});
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && adminDialog && !adminDialog.hidden) adminDialog.hidden = true; });
+one('[data-admin-search]')?.addEventListener('input', (event) => {
+    const query = event.currentTarget.value.toLowerCase().trim();
+    all('[data-admin-row], [data-tree-node]').forEach((row) => { row.hidden = !row.textContent.toLowerCase().includes(query); });
+});
+all('[data-tree-node]').forEach((node) => node.addEventListener('click', () => {
+    all('[data-tree-node]').forEach((item) => item.removeAttribute('aria-current'));
+    node.setAttribute('aria-current', 'true');
+    const name = node.dataset.nodeName;
+    if (one('[data-selected-org-title]')) one('[data-selected-org-title]').textContent = name;
+    if (one('[data-selected-org-name]')) one('[data-selected-org-name]').textContent = name;
+    const icon = one('.tree-node-icon', node)?.textContent;
+    if (one('.organization-identity-icon')) one('.organization-identity-icon').textContent = icon;
+}));
+one('[data-admin-reset]')?.addEventListener('click', () => {
+    if (one('[data-admin-search]')) one('[data-admin-search]').value = '';
+    all('[data-admin-row], [data-tree-node]').forEach((row) => { row.hidden = false; });
+});
+one('[data-admin-state-demo]')?.addEventListener('click', () => {
+    const state = one('[data-admin-empty]');
+    state.hidden = !state.hidden;
+    if (!state.hidden) { state.innerHTML = '<span class="material-symbols-rounded">inbox</span><h2>Empty</h2><p>Belum ada konfigurasi untuk filter ini.</p>'; state.scrollIntoView({ behavior: 'smooth' }); }
+});
+all('[data-template-tab]').forEach((button) => button.addEventListener('click', () => {
+    all('[data-template-tab]').forEach((item) => item.removeAttribute('aria-current'));
+    button.setAttribute('aria-current', 'true');
+}));
+one('[data-template-preview]')?.addEventListener('click', (event) => { event.currentTarget.textContent = 'Preview task dibuka'; });
+all('[data-preview-device]').forEach((button) => button.addEventListener('click', () => {
+    all('[data-preview-device]').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    one('[data-watermark-preview]')?.classList.toggle('mobile-preview', button.dataset.previewDevice === 'mobile');
+}));
+const updatePriorityRecommendation = () => {
+    const impact = Number(one('[data-impact]')?.value || 1), urgency = Number(one('[data-urgency]')?.value || 1), score = impact * urgency;
+    const level = score >= 8 ? 'Kritis' : score >= 5 ? 'Tinggi' : score >= 3 ? 'Sedang' : 'Rendah';
+    if (one('[data-priority-result] b')) one('[data-priority-result] b').textContent = `${level} · skor ${score}`;
+};
+[one('[data-impact]'), one('[data-urgency]')].filter(Boolean).forEach((select) => select.addEventListener('change', updatePriorityRecommendation));
+
 all('[data-dashboard-filter]').forEach((control) => control.addEventListener('change', () => {
     const header = one('.dashboard-page-header .eyebrow');
     if (header) header.textContent = `Koordinator · ${all('[data-dashboard-filter]')[0].value}`;

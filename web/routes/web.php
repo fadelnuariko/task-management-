@@ -53,6 +53,21 @@ Route::view('/approvals/{approval}', 'dashboard.approval-review', [
 ])->name('prototype.approval.review');
 
 foreach ([
+    '/admin/organization' => 'organization',
+    '/admin/users' => 'users',
+    '/admin/external-organizations' => 'external',
+    '/admin/task-templates' => 'templates',
+    '/admin/workflows' => 'workflows',
+    '/admin/sla' => 'sla',
+    '/admin/priorities' => 'priorities',
+    '/admin/evidence-presets' => 'evidence',
+    '/admin/governance' => 'governance',
+] as $uri => $adminPage) {
+    Route::view($uri, 'admin.configuration', ['prototype' => config('prototype'), 'adminPage' => $adminPage])
+        ->name('prototype.admin.'.$adminPage);
+}
+
+foreach ([
     '/tasks' => ['tasks.index', 'prototype.tasks'],
     '/tasks/inbox' => ['tasks.inbox', 'prototype.tasks.inbox'],
     '/tasks/create' => ['tasks.create', 'prototype.tasks.create'],

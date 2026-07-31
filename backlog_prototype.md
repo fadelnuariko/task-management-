@@ -489,86 +489,94 @@ Semua layar utama wajib diverifikasi pada `390 × 844` dan `1440 × 900`. Shell 
 
 **Route:** `/admin/organization`
 
-- [ ] Hierarki organisasi tanpa batas level.
-- [ ] Master-detail parent/child.
-- [ ] Tambah/edit unit dan subunit simulasi.
-- [ ] Tim lintas unit.
-- [ ] State struktur besar, pencarian, empty, dan unauthorized.
-- [ ] Peringatan bahwa perubahan tidak menghapus histori task.
+- [x] Hierarki organisasi tanpa batas level.
+- [x] Master-detail parent/child.
+- [x] Tambah/edit unit dan subunit simulasi.
+- [x] Tim lintas unit.
+- [x] State struktur besar, pencarian, empty, dan unauthorized.
+- [x] Peringatan bahwa perubahan tidak menghapus histori task.
 
 ## G2. Pengguna, membership, dan scope
 
 **Route:** `/admin/users`
 
-- [ ] Pengguna internal dan eksternal.
-- [ ] Multiple membership, jabatan, role, scope, masa aktif.
-- [ ] Scope diri, tim, unit, subtree, multi-unit, seluruh organisasi.
-- [ ] Akun aktif, inactive, expired, dan revoked.
-- [ ] Pencabutan tidak menghapus histori.
+- [x] Pengguna internal dan eksternal.
+- [x] Multiple membership, jabatan, role, scope, masa aktif.
+- [x] Scope diri, tim, unit, subtree, multi-unit, seluruh organisasi.
+- [x] Akun aktif, inactive, expired, dan revoked.
+- [x] Pencabutan tidak menghapus histori.
 
 ## G3. Vendor dan stakeholder eksternal
 
 **Route:** `/admin/external-organizations`
 
-- [ ] Organisasi vendor/mitra, kontrak, koordinator, personel, masa akses.
-- [ ] Klasifikasi dan visibilitas data.
-- [ ] Pergantian personel tanpa kehilangan ownership organisasi.
+- [x] Organisasi vendor/mitra, kontrak, koordinator, personel, masa akses.
+- [x] Klasifikasi dan visibilitas data.
+- [x] Pergantian personel tanpa kehilangan ownership organisasi.
 
 ## G4. Template task
 
 **Route:** `/admin/task-templates`
 
-- [ ] List template berdasarkan kategori/unit/status.
-- [ ] Editor metadata, peserta, subtask, checklist, bukti, approval, SLA, prioritas, jadwal, klasifikasi.
-- [ ] Preview task hasil template.
-- [ ] Draft/published/archived visual.
-- [ ] Snapshot/versioning dijelaskan tanpa implementasi persistence.
+- [x] List template berdasarkan kategori/unit/status.
+- [x] Editor metadata, peserta, subtask, checklist, bukti, approval, SLA, prioritas, jadwal, klasifikasi.
+- [x] Preview task hasil template.
+- [x] Draft/published/archived visual.
+- [x] Snapshot/versioning dijelaskan tanpa implementasi persistence.
 
 ## G5. Workflow approval
 
 **Route:** `/admin/workflows`
 
-- [ ] Tanpa approval, satu tahap, dan bertingkat berurutan.
-- [ ] Step berdasarkan user, role/jabatan, tim, unit, atau scope.
-- [ ] Approve, revise, reject, delegation, SLA, dan escalation.
-- [ ] Preview alur plain-language.
-- [ ] Tidak menyediakan parallel branch atau expression engine.
+- [x] Tanpa approval, satu tahap, dan bertingkat berurutan.
+- [x] Step berdasarkan user, role/jabatan, tim, unit, atau scope.
+- [x] Approve, revise, reject, delegation, SLA, dan escalation.
+- [x] Preview alur plain-language.
+- [x] Tidak menyediakan parallel branch atau expression engine.
 
 ## G6. SLA, kalender, dan eskalasi
 
 **Route:** `/admin/sla`
 
-- [ ] Policy SLA berdasarkan kategori, prioritas, unit, kontrak.
-- [ ] Komponen respons, mulai, update, selesai, approval, revisi, tertahan.
-- [ ] Kalender kerja, libur, timezone, 24×7, dan darurat.
-- [ ] Eskalasi berdasarkan threshold ke target dinamis.
+- [x] Policy SLA berdasarkan kategori, prioritas, unit, kontrak.
+- [x] Komponen respons, mulai, update, selesai, approval, revisi, tertahan.
+- [x] Kalender kerja, libur, timezone, 24×7, dan darurat.
+- [x] Eskalasi berdasarkan threshold ke target dinamis.
 
 ## G7. Matriks prioritas
 
 **Route:** `/admin/priorities`
 
-- [ ] Manual, calculated, hybrid, automatic-required.
-- [ ] Faktor dampak dan urgensi configurable.
-- [ ] Rentang skor, nama, warna, SLA, eskalasi.
-- [ ] Kalkulator rekomendasi dan alasan override.
+- [x] Manual, calculated, hybrid, automatic-required.
+- [x] Faktor dampak dan urgensi configurable.
+- [x] Rentang skor, nama, warna, SLA, eskalasi.
+- [x] Kalkulator rekomendasi dan alasan override.
 
 ## G8. Preset bukti dan watermark
 
 **Route:** `/admin/evidence-presets`
 
-- [ ] Aturan tipe file, jumlah, ukuran, tahap, keterangan, visibility.
-- [ ] Kamera/GPS/timestamp/watermark khusus foto.
-- [ ] Elemen watermark wajib/opsional.
-- [ ] Posisi, ukuran, tema, transparansi, format tanggal.
-- [ ] Live preview desktop/mobile.
+- [x] Aturan tipe file, jumlah, ukuran, tahap, keterangan, visibility.
+- [x] Kamera/GPS/timestamp/watermark khusus foto.
+- [x] Elemen watermark wajib/opsional.
+- [x] Posisi, ukuran, tema, transparansi, format tanggal.
+- [x] Live preview desktop/mobile.
 
 ## G9. Klasifikasi dan retensi
 
 **Route:** `/admin/governance`
 
-- [ ] Klasifikasi Internal, Kolaborasi Eksternal, Terbatas, Rahasia.
-- [ ] Kebijakan file, preview, scan, quarantine, retention, archive, deletion.
-- [ ] Audit ekspor/pembacaan data sensitif sebagai konfigurasi visual.
+- [x] Klasifikasi Internal, Kolaborasi Eksternal, Terbatas, Rahasia.
+- [x] Kebijakan file, preview, scan, quarantine, retention, archive, deletion.
+- [x] Audit ekspor/pembacaan data sensitif sebagai konfigurasi visual.
+
+### Verifikasi Fase G
+
+- [x] Sembilan route administrasi merespons HTTP 200 dan saling terhubung melalui shell serta module navigation.
+- [x] Search, state filter/reset, dialog simulasi, template tabs/preview, kalkulator prioritas, dan device preview berfungsi.
+- [x] Organisasi, pengguna, vendor, template, approval, SLA, prioritas, bukti, dan governance memiliki hierarchy UI yang konsisten.
+- [x] Desktop browser-verified tanpa page-level horizontal overflow; responsive rules tersedia untuk tablet/mobile.
+- [x] Build lulus; acceptance test Fase G 2 test dengan 133 assertion lulus.
 
 ---
 
