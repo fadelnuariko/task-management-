@@ -157,6 +157,8 @@ Semua layar utama wajib diverifikasi pada `390 × 844` dan `1440 × 900`. Shell 
 - [x] Notifikasi terbaru.
 - [x] Status antrean offline.
 - [x] Quick action relevan tanpa memenuhi layar.
+- [x] Hierarki tindakan harian, KPI operasional, task prioritas, aktivitas terbaru, dan status sinkronisasi diperjelas.
+- [x] CTA Update menggunakan wizard terhubung dan Sync center dapat diakses langsung.
 
 ## B4. Dashboard Tim/Unit
 
@@ -169,6 +171,8 @@ Semua layar utama wajib diverifikasi pada `390 × 844` dan `1440 × 900`. Shell 
 - [x] Task tanpa update terbaru.
 - [x] Kendala, approval tertunda, distribusi internal/vendor.
 - [x] Filter unit, tim, periode, kategori, dan prioritas.
+- [x] Distribusi status, komposisi prioritas, kapasitas anggota, risiko tim, dan internal/vendor memiliki hierarchy visual operasional.
+- [x] Filter dashboard dan reset memberi feedback tanpa reload.
 
 ## B5. Dashboard Manajemen
 
@@ -182,6 +186,8 @@ Semua layar utama wajib diverifikasi pada `390 × 844` dan `1440 × 900`. Shell 
 - [x] Jenis pekerjaan dominan.
 - [x] Peta wilayah sebagai visual statis yang accessible.
 - [x] Drill-down organisasi dinamis.
+- [x] Executive health summary, target/tren KPI, peringkat unit berisiko, dan insight portfolio ditampilkan ringkas.
+- [x] Visual wilayah dapat dialihkan antara peta accessible dan daftar.
 
 ## B6. Dashboard Approval
 
@@ -191,6 +197,8 @@ Semua layar utama wajib diverifikasi pada `390 × 844` dan `1440 × 900`. Shell 
 - [x] Bukti yang harus diperiksa.
 - [x] Riwayat revisi.
 - [x] Aksi review yang menuju detail approval.
+- [x] KPI queue, pencarian lokal, filter prioritas/SLA, sorting, empty state, dan tiga record approval konsisten.
+- [x] Table desktop berubah menjadi card layout pada viewport sempit.
 
 ### Verifikasi Fase B
 
@@ -201,7 +209,8 @@ Semua layar utama wajib diverifikasi pada `390 × 844` dan `1440 × 900`. Shell 
 - [x] Tidak ada page-level horizontal overflow; tabel approval scroll internal.
 - [x] Active navigation, accessible map, Google Material Symbols, focus, dan touch target terverifikasi.
 - [x] Fase B mobile terhubung: login persona, pemilihan scope, beranda, approval, notifikasi, profil, serta handoff mobile/web.
-- [x] Build lulus; suite terbaru 29 test dengan 698 assertion lulus.
+- [x] Dashboard mobile role-aware tersedia untuk Saya, Tim, dan Manajemen dengan KPI, risiko, workload, tren, dan role switching.
+- [x] Build lulus; suite terbaru 36 test dengan 938 assertion lulus.
 
 ---
 
@@ -332,61 +341,81 @@ Semua layar utama wajib diverifikasi pada `390 × 844` dan `1440 × 900`. Shell 
 
 **Route:** `/mobile/tasks`
 
-- [ ] Task tersinkron, task hari ini, kritis, dan pending action.
-- [ ] Filter ringkas dan pencarian.
-- [ ] Indikator freshness data.
-- [ ] Empty, stale-cache, offline, dan sync-error.
+- [x] Task tersinkron, task hari ini, kritis, dan pending action.
+- [x] Filter ringkas dan pencarian.
+- [x] Indikator freshness data.
+- [x] Empty, stale-cache, offline, dan sync-error.
 
 ## D2. Mobile task detail
 
 **Route:** `/mobile/tasks/{id}`
 
-- [ ] Informasi operasional prioritas pertama.
-- [ ] Instruksi, peserta, subtask, checklist, bukti, update.
-- [ ] Tombol besar: Mulai, Update, Ambil Bukti, Ajukan Selesai.
-- [ ] Navigasi satu tangan dan tanpa overflow.
+- [x] Informasi operasional prioritas pertama.
+- [x] Instruksi, peserta, subtask, checklist, bukti, update.
+- [x] Aksi kontekstual terhubung ke wizard: Update progres, Ubah status, Tambah bukti, dan pemeriksaan syarat selesai.
+- [x] Aksi yang tidak valid terhadap lifecycle disembunyikan; pengajuan selesai diblokir dengan alasan terukur.
+- [x] Navigasi satu tangan dan tanpa overflow.
 
 ## D3. Update progres offline
 
 **Route:** `/mobile/tasks/{id}/update`
 
-- [ ] Update bebas dan structured.
-- [ ] Progres, capaian, kendala, rencana, bantuan.
-- [ ] Lampiran dan lokasi.
-- [ ] Save draft lokal visual.
-- [ ] Status tersimpan, pending sync, gagal, retry, dan conflict.
+- [x] Update bebas dan structured.
+- [x] Progres, capaian, kendala, rencana, bantuan.
+- [x] Lampiran dan lokasi.
+- [x] Save draft lokal visual.
+- [x] Status tersimpan, pending sync, gagal, retry, dan conflict.
+
+## D3A. Wizard update global
+
+**Route:** `/mobile/update`
+
+- [x] Bottom navigation Update membuka wizard: pilih task, pilih jenis, isi, konfirmasi.
+- [x] Shortcut detail task dapat preselect task dan jenis update.
+- [x] Form adaptif untuk Progres, Status, Catatan, dan Bukti.
+- [x] Bukti mendukung kamera serta attachment foto, video, audio, dan dokumen.
+- [x] Offline queue otomatis; pengguna tidak perlu memilih penyimpanan antrean.
+- [x] Validasi per jenis dan ringkasan konfirmasi sebelum simulasi simpan.
 
 ## D4. Kamera dan bukti foto
 
 **Route:** `/mobile/tasks/{id}/camera`
 
-- [ ] Simulasi kamera langsung; tidak ada galeri.
-- [ ] Permission explanation tanpa meminta permission nyata.
-- [ ] GPS acquiring, akurat, tidak akurat, gagal, dan mock-location-risk.
-- [ ] Timestamp perangkat dan status verifikasi server.
-- [ ] Preview watermark configurable.
-- [ ] Watermark: logo/unit, ID task, pengguna, waktu, koordinat, akurasi, alamat, proyek/aset/lokasi, teks khusus.
-- [ ] Foto asli dan versi watermark dijelaskan.
-- [ ] Retake, simpan offline, kirim, dan exception beralasan.
+- [x] Simulasi kamera langsung; tidak ada galeri.
+- [x] Permission explanation tanpa meminta permission nyata.
+- [x] GPS acquiring, akurat, tidak akurat, gagal, dan mock-location-risk.
+- [x] Timestamp perangkat dan status verifikasi server.
+- [x] Preview watermark configurable.
+- [x] Watermark: logo/unit, ID task, pengguna, waktu, koordinat, akurasi, alamat, proyek/aset/lokasi, teks khusus.
+- [x] Foto asli dan versi watermark dijelaskan.
+- [x] Retake, simpan offline, kirim, dan exception beralasan.
 
 ## D5. Unggah file mobile
 
 **Route:** `/mobile/tasks/{id}/files`
 
-- [ ] Capture video/audio dan pilih dokumen/file sesuai kebijakan.
-- [ ] Batas tipe, jumlah, ukuran, serta keterangan wajib.
-- [ ] Queue, progress, pause, retry, cancel, scan, quarantine.
-- [ ] Preview unsupported-file state.
+- [x] Capture video/audio dan pilih dokumen/file sesuai kebijakan.
+- [x] Batas tipe, jumlah, ukuran, serta keterangan wajib.
+- [x] Queue, progress, pause, retry, cancel, scan, quarantine.
+- [x] Preview unsupported-file state.
 
 ## D6. Sync center
 
 **Route:** `/mobile/sync`
 
-- [ ] Ringkasan online/offline/syncing.
-- [ ] Queue update, komentar, status, foto, dan file.
-- [ ] Item berhasil, pending, gagal, conflict.
-- [ ] Retry satu item dan retry semua.
-- [ ] Konflik menampilkan versi lokal/server serta pilihan aman tanpa simulasi data loss.
+- [x] Ringkasan online/offline/syncing.
+- [x] Queue update, komentar, status, foto, dan file.
+- [x] Item berhasil, pending, gagal, conflict.
+- [x] Retry satu item dan retry semua.
+- [x] Konflik menampilkan versi lokal/server serta pilihan aman tanpa simulasi data loss.
+
+### Verifikasi Fase D
+
+- [x] Seluruh route Fase D memenuhi acceptance test dan saling terhubung.
+- [x] Kamera, watermark, upload queue, sync retry, dan resolusi konflik browser-verified.
+- [x] Tidak ada dead-link atau page-level horizontal overflow pada route yang diperiksa.
+- [x] Header mobile, review approval, Sync center, task detail, dan Update wizard telah dipoles serta browser-verified.
+- [x] Build lulus; suite terbaru 36 test dengan 938 assertion lulus.
 
 ---
 

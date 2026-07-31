@@ -51,18 +51,22 @@ class PhaseBRouteTest extends TestCase
     {
         $response = $this->get(route('prototype.dashboard'));
 
-        foreach (['Task aktif', 'Hari ini', 'Overdue', 'Menunggu tindakan', 'Mendekati SLA', 'Bukti belum lengkap', 'Update progres jatuh tempo', 'Subtask pribadi', 'Notifikasi terbaru', 'Antrean offline', 'Quick action'] as $content) {
+        foreach (['Task aktif', 'Hari ini', 'Overdue', 'Menunggu tindakan', 'Mendekati SLA', 'Bukti belum lengkap', 'Update progres jatuh tempo', 'Subtask pribadi', 'Aktivitas terbaru', 'Sync center', 'Update task'] as $content) {
             $response->assertOk()->assertSee($content);
         }
+
+        $response->assertSee('3 tindakan prioritas hari ini')->assertSee('/mobile/update', false);
     }
 
     public function test_team_dashboard_covers_distribution_workload_risk_and_filters(): void
     {
         $response = $this->get(route('prototype.dashboard.team'));
 
-        foreach (['Task tanpa PIC', 'Distribusi status', 'Distribusi prioritas', 'Task kritis', 'SLA risk', 'Beban kerja anggota', 'Tanpa update terbaru', 'Kendala', 'Approval tertunda', 'Internal / vendor', 'Unit', 'Tim', 'Periode', 'Kategori', 'Prioritas'] as $content) {
+        foreach (['Task tanpa PIC', 'Distribusi pekerjaan', 'Prioritas', 'Task kritis', 'SLA risk', 'Beban kerja anggota', 'Tanpa update terbaru', 'Kendala', 'Approval tertunda', 'Internal / vendor', 'Unit', 'Tim', 'Periode', 'Kategori'] as $content) {
             $response->assertOk()->assertSee($content);
         }
+
+        $response->assertSee('data-dashboard-filter', false)->assertSee('data-dashboard-reset', false);
     }
 
     public function test_management_dashboard_covers_all_prd_metrics_and_accessible_map(): void
@@ -74,17 +78,20 @@ class PhaseBRouteTest extends TestCase
         }
 
         $response->assertSee('aria-label="Peta wilayah statis"', false);
+        $response->assertSee('Kesehatan operasional')->assertSee('data-map-list-toggle', false);
     }
 
     public function test_approval_dashboard_covers_queue_evidence_revision_and_review(): void
     {
         $response = $this->get(route('prototype.dashboard.approvals'));
 
-        foreach (['Queue approval', 'Prioritas', 'Umur pengajuan', 'SLA approval', 'Bukti diperiksa', 'Riwayat revisi', 'Review approval'] as $content) {
+        foreach (['Antrean persetujuan', 'Prioritas', 'Diajukan', 'Sisa SLA', 'Bukti', 'Aktivitas persetujuan terbaru', 'Review'] as $content) {
             $response->assertOk()->assertSee($content);
         }
 
-        $response->assertSee(route('prototype.approval.review', ['approval' => 'APR-001']), false);
+        $response->assertSee(route('prototype.approval.review', ['approval' => 'APR-001']), false)
+            ->assertSee('data-approval-search', false)->assertSee('data-approval-filter', false)
+            ->assertSee('data-approval-sort', false)->assertSee('data-approval-row', false);
     }
 
     public function test_approval_review_is_a_real_detail_destination(): void
