@@ -99,6 +99,6 @@ class PhaseBRouteTest extends TestCase
         $this->get(route('prototype.approval.review', ['approval' => 'APR-001']))
             ->assertOk()->assertViewIs('dashboard.approval-review')
             ->assertSee('APR-001')->assertSee('Bukti pekerjaan')
-            ->assertSee('Riwayat keputusan')->assertSee('Kembali ke queue');
+            ->assertSee('Timeline pekerjaan')->assertSee('Kembali ke antrean');
     }
 }

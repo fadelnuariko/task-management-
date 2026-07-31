@@ -42,6 +42,8 @@ foreach ([
     '/dashboard/team' => ['dashboard.team', 'prototype.dashboard.team'],
     '/dashboard/management' => ['dashboard.management', 'prototype.dashboard.management'],
     '/dashboard/approvals' => ['dashboard.approvals', 'prototype.dashboard.approvals'],
+    '/approvals' => ['dashboard.approvals', 'prototype.approvals'],
+    '/notifications' => ['notifications.index', 'prototype.notifications'],
 ] as $uri => [$view, $name]) {
     Route::view($uri, $view, ['prototype' => config('prototype')])->name($name);
 }

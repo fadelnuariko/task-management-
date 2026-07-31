@@ -425,21 +425,30 @@ Semua layar utama wajib diverifikasi pada `390 × 844` dan `1440 × 900`. Shell 
 
 **Route:** `/approvals`
 
-- [ ] Filter menunggu, overdue, direvisi, selesai.
-- [ ] Prioritas, SLA, unit, pengaju, dan tahap approval.
-- [ ] Desktop table dan mobile cards.
+- [x] Filter menunggu, overdue, direvisi, selesai.
+- [x] Prioritas, SLA, unit, pengaju, dan tahap approval.
+- [x] Desktop table dan mobile cards.
 
 ## E2. Review approval
 
 **Route:** `/approvals/{id}`
 
-- [ ] Ringkasan task dan hasil pekerjaan.
-- [ ] Checklist persyaratan.
-- [ ] Bukti, metadata foto, timeline, dan revisi terdahulu.
-- [ ] Setujui, minta revisi/bukti, tolak.
-- [ ] Alasan wajib untuk revisi dan penolakan.
-- [ ] Approval tunggal dan bertingkat.
-- [ ] State delegated approver dan SLA approval.
+- [x] Ringkasan task dan hasil pekerjaan.
+- [x] Checklist persyaratan.
+- [x] Bukti, metadata foto, timeline, dan revisi terdahulu.
+- [x] Setujui, minta revisi/bukti, tolak.
+- [x] Alasan wajib untuk revisi dan penolakan.
+- [x] Approval tunggal dan bertingkat.
+- [x] State delegated approver dan SLA approval.
+
+### Verifikasi Fase E
+
+- [x] Route `/approvals`, `/approvals/{id}`, `/mobile/approvals`, dan `/mobile/approvals/{id}` saling terhubung.
+- [x] Search, KPI/status filter, filter multi-dimensi, sorting, reset, dan empty state berfungsi.
+- [x] Decision flow memvalidasi alasan wajib, menjelaskan konsekuensi, meminta konfirmasi, dan memberi feedback audit.
+- [x] Delegation, approval bertingkat/tunggal, SLA, escalation, bukti, dan riwayat revisi browser-verified.
+- [x] Desktop dan mobile tidak memiliki page-level horizontal overflow; touch target keputusan minimal 44 px.
+- [x] Build lulus; suite terbaru 40 test dengan 1026 assertion lulus.
 
 ---
 
@@ -449,19 +458,28 @@ Semua layar utama wajib diverifikasi pada `390 × 844` dan `1440 × 900`. Shell 
 
 **Route:** `/notifications`
 
-- [ ] Unread badge dan tandai dibaca.
-- [ ] Filter assignment, mention, komentar, bukti, SLA, approval, jadwal, perubahan penting.
-- [ ] Deep-link ke objek terkait.
-- [ ] Preference notifikasi nonkritis.
-- [ ] Notifikasi SLA kritis tidak dapat dimatikan.
-- [ ] Empty dan error state.
+- [x] Unread badge dan tandai dibaca.
+- [x] Filter assignment, mention, komentar, bukti, SLA, approval, jadwal, perubahan penting.
+- [x] Deep-link ke objek terkait.
+- [x] Preference notifikasi nonkritis.
+- [x] Notifikasi SLA kritis tidak dapat dimatikan.
+- [x] Empty dan error state.
 
 ## F2. Notification surfaces
 
-- [ ] Dropdown topbar.
-- [ ] Toast kejadian langsung.
-- [ ] Mobile notification list.
-- [ ] Permission/push device ditampilkan sebagai fitur lanjutan, bukan aktif.
+- [x] Dropdown topbar.
+- [x] Toast kejadian langsung.
+- [x] Mobile notification list.
+- [x] Permission/push device ditampilkan sebagai fitur lanjutan, bukan aktif.
+
+### Verifikasi Fase F
+
+- [x] Route `/notifications` dan `/mobile/notifications` terhubung dari sidebar, topbar, mobile bottom navigation, serta deep-link objek.
+- [x] Search, KPI quick filter, type/period filter, reset, unread toggle, mark-all-read, empty, dan error/retry state berfungsi.
+- [x] Dropdown topbar dan live toast memiliki tautan tindakan, close behavior, dan badge unread tersinkron pada simulasi.
+- [x] Preferensi nonkritis dapat diubah; SLA kritis terkunci dan diberi penjelasan tata kelola.
+- [x] Desktop/mobile browser-verified tanpa page-level horizontal overflow atau bottom-nav overlap; target tindakan minimal 44 px.
+- [x] Build lulus; suite terbaru 44 test dengan 1108 assertion lulus.
 
 ---
 

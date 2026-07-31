@@ -132,15 +132,25 @@ all('[data-activity-filter]').forEach((filter, index) => filter.addEventListener
 
 const approvalRows = all('[data-approval-row]');
 const approvalSearch = one('[data-approval-search]');
+const approvalStatus = one('[data-approval-status]');
 const approvalPriority = one('[data-approval-priority]');
 const approvalSla = one('[data-approval-sla]');
+const approvalUnit = one('[data-approval-unit]');
+const approvalRequester = one('[data-approval-requester]');
+const approvalStage = one('[data-approval-stage]');
 let approvalKpi = 'all';
 const filterApprovals = () => {
     const query = approvalSearch?.value.toLowerCase().trim() || '';
     let visible = 0;
     approvalRows.forEach((row) => {
-        const kpiMatch = approvalKpi === 'all' || approvalKpi === 'risk' && row.dataset.sla === 'risk' || approvalKpi === 'overdue' && row.dataset.sla === 'overdue' || approvalKpi === 'revision' && false;
-        const show = kpiMatch && (!query || row.textContent.toLowerCase().includes(query)) && (!approvalPriority || approvalPriority.value === 'all' || row.dataset.priority === approvalPriority.value) && (!approvalSla || approvalSla.value === 'all' || row.dataset.sla === approvalSla.value);
+        const kpiMatch = approvalKpi === 'all' || row.dataset.status === approvalKpi;
+        const show = kpiMatch && (!query || row.textContent.toLowerCase().includes(query))
+            && (!approvalStatus || approvalStatus.value === 'all' || row.dataset.status === approvalStatus.value)
+            && (!approvalPriority || approvalPriority.value === 'all' || row.dataset.priority === approvalPriority.value)
+            && (!approvalSla || approvalSla.value === 'all' || row.dataset.sla === approvalSla.value)
+            && (!approvalUnit || approvalUnit.value === 'all' || row.dataset.unit === approvalUnit.value)
+            && (!approvalRequester || approvalRequester.value === 'all' || row.dataset.requester === approvalRequester.value)
+            && (!approvalStage || approvalStage.value === 'all' || row.dataset.stage === approvalStage.value);
         row.hidden = !show;
         if (show) visible += 1;
     });
@@ -157,20 +167,193 @@ all('[data-approval-filter]').forEach((button) => button.addEventListener('click
     });
     filterApprovals();
 }));
-[approvalSearch, approvalPriority, approvalSla].filter(Boolean).forEach((control) => control.addEventListener(control.tagName === 'INPUT' ? 'input' : 'change', filterApprovals));
+[approvalSearch, approvalStatus, approvalPriority, approvalSla, approvalUnit, approvalRequester, approvalStage].filter(Boolean).forEach((control) => control.addEventListener(control.tagName === 'INPUT' ? 'input' : 'change', filterApprovals));
 one('[data-approval-reset]')?.addEventListener('click', () => {
     approvalSearch.value = '';
-    approvalPriority.value = 'all';
-    approvalSla.value = 'all';
+    [approvalStatus, approvalPriority, approvalSla, approvalUnit, approvalRequester, approvalStage].filter(Boolean).forEach((control) => { control.value = 'all'; });
     approvalKpi = 'all';
     all('[data-approval-filter]').forEach((item, index) => { item.classList.toggle('active', index === 0); item.setAttribute('aria-pressed', String(index === 0)); });
     filterApprovals();
 });
 one('[data-approval-sort]')?.addEventListener('change', (event) => {
     const body = one('.approval-table tbody');
-    const rows = [...approvalRows].sort((a, b) => event.currentTarget.value === 'age' ? Number(b.dataset.age) - Number(a.dataset.age) : event.currentTarget.value === 'priority' ? ({ tinggi: 0, sedang: 1 }[a.dataset.priority] - { tinggi: 0, sedang: 1 }[b.dataset.priority]) : ({ risk: 0, safe: 1 }[a.dataset.sla] - { risk: 0, safe: 1 }[b.dataset.sla]));
+    const rows = [...approvalRows].sort((a, b) => event.currentTarget.value === 'age' ? Number(b.dataset.age) - Number(a.dataset.age) : event.currentTarget.value === 'priority' ? ({ tinggi: 0, sedang: 1 }[a.dataset.priority] - { tinggi: 0, sedang: 1 }[b.dataset.priority]) : ({ overdue: 0, risk: 1, safe: 2 }[a.dataset.sla] - { overdue: 0, risk: 1, safe: 2 }[b.dataset.sla]));
     rows.forEach((row) => body.append(row));
 });
+
+const approvalDecision = all('[data-approval-decision]');
+const approvalReason = one('[data-approval-reason]');
+const approvalConfirm = one('[data-approval-confirm]');
+const decisionImpact = one('[data-decision-impact] p');
+const reasonRequirement = one('[data-reason-requirement]');
+const selectedApprovalDecision = () => one('[data-approval-decision]:checked');
+const validateApprovalDecision = () => {
+    const choice = selectedApprovalDecision()?.value;
+    const reasonRequired = ['revision', 'evidence', 'reject'].includes(choice);
+    if (reasonRequirement) reasonRequirement.textContent = reasonRequired ? 'Wajib untuk keputusan ini' : 'Opsional untuk persetujuan';
+    if (approvalReason) approvalReason.required = reasonRequired;
+    if (approvalConfirm) approvalConfirm.disabled = !choice || reasonRequired && !approvalReason.value.trim();
+};
+approvalDecision.forEach((input) => input.addEventListener('change', () => {
+    const impacts = {
+        approve: 'Task diteruskan ke Dimas Aditya untuk persetujuan tahap 2.',
+        revision: 'Task dikembalikan ke Raka dengan catatan revisi wajib.',
+        evidence: 'Pelaksana diminta menambah bukti tanpa mengulang seluruh pekerjaan.',
+        reject: 'Proses approval dihentikan. Task tetap tersimpan dalam audit.',
+    };
+    if (decisionImpact) decisionImpact.textContent = impacts[input.value];
+    validateApprovalDecision();
+}));
+approvalReason?.addEventListener('input', validateApprovalDecision);
+approvalConfirm?.addEventListener('click', () => {
+    const dialog = one('[data-approval-dialog]');
+    const choice = selectedApprovalDecision();
+    one('[data-dialog-summary]').textContent = `${choice.closest('label').querySelector('b').textContent}. ${decisionImpact.textContent}`;
+    dialog.hidden = false;
+    one('[data-cancel-decision]', dialog).focus();
+});
+one('[data-cancel-decision]')?.addEventListener('click', () => { one('[data-approval-dialog]').hidden = true; approvalConfirm.focus(); });
+one('[data-submit-decision]')?.addEventListener('click', () => {
+    one('[data-approval-dialog]').hidden = true;
+    approvalConfirm.disabled = true;
+    approvalConfirm.textContent = 'Keputusan tercatat';
+    one('[data-approval-feedback]').textContent = 'Simulasi berhasil. Audit keputusan dan timestamp tercatat.';
+});
+one('[data-delegate-approval]')?.addEventListener('click', (event) => {
+    event.currentTarget.hidden = true;
+    one('[data-delegate-form]').hidden = false;
+});
+one('[data-confirm-delegation]')?.addEventListener('click', () => {
+    const state = one('[data-delegation-state]');
+    one('p', state).textContent = 'Review didelegasikan ke Nadia Putri. Sari tetap tercatat sebagai approver asal.';
+    one('[data-delegate-form]', state).hidden = true;
+});
+all('[data-evidence-preview]').forEach((button) => button.addEventListener('click', () => { button.textContent = 'Preview dibuka'; }));
+
+const mobileApprovalCards = all('[data-mobile-approval-card]');
+all('[data-mobile-approval-filter]').forEach((button) => button.addEventListener('click', () => {
+    all('[data-mobile-approval-filter]').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    let visible = 0;
+    mobileApprovalCards.forEach((card) => { card.hidden = card.dataset.status !== button.dataset.mobileApprovalFilter; if (!card.hidden) visible += 1; });
+    one('[data-mobile-approval-empty]').hidden = visible > 0;
+}));
+one('[data-mobile-approval-search]')?.addEventListener('input', (event) => {
+    const query = event.currentTarget.value.toLowerCase().trim();
+    mobileApprovalCards.forEach((card) => { card.hidden = !card.textContent.toLowerCase().includes(query); });
+});
+const mobileDecision = all('[data-mobile-approval-decision]');
+const mobileReason = one('[data-mobile-approval-reason]');
+const mobileConfirm = one('[data-mobile-approval-confirm]');
+const validateMobileDecision = () => {
+    const choice = one('[data-mobile-approval-decision]:checked')?.value;
+    const required = ['revision', 'evidence', 'reject'].includes(choice);
+    if (one('[data-mobile-reason-label]')) one('[data-mobile-reason-label]').textContent = required ? 'Wajib untuk keputusan ini' : 'Opsional untuk persetujuan';
+    if (mobileConfirm) mobileConfirm.disabled = !choice || required && !mobileReason.value.trim();
+};
+mobileDecision.forEach((input) => input.addEventListener('change', () => {
+    const impact = { approve: 'Diteruskan ke tahap 2.', revision: 'Dikembalikan untuk revisi.', evidence: 'Bukti tambahan diminta.', reject: 'Proses approval dihentikan.' }[input.value];
+    one('[data-mobile-decision-impact] p').textContent = impact;
+    validateMobileDecision();
+}));
+mobileReason?.addEventListener('input', validateMobileDecision);
+mobileConfirm?.addEventListener('click', () => {
+    mobileConfirm.disabled = true;
+    mobileConfirm.textContent = 'Keputusan tercatat';
+    one('[data-mobile-approval-feedback]').textContent = 'Simulasi berhasil. Keputusan masuk audit approval.';
+});
+
+const notificationRows = all('[data-notification-row]');
+let notificationQuickFilter = 'all';
+const filterNotifications = () => {
+    const query = one('[data-notification-search]')?.value.toLowerCase().trim() || '';
+    const type = one('[data-notification-type]')?.value || 'all';
+    const period = one('[data-notification-period]')?.value || 'all';
+    let visible = 0;
+    notificationRows.forEach((row) => {
+        const quick = notificationQuickFilter === 'all' || notificationQuickFilter === 'unread' && row.dataset.read === 'unread' || notificationQuickFilter === 'critical' && row.classList.contains('critical') || notificationQuickFilter === 'action' && row.dataset.action === 'action';
+        const show = quick && (!query || row.textContent.toLowerCase().includes(query)) && (type === 'all' || row.dataset.type === type) && (period === 'all' || row.dataset.period === period);
+        row.hidden = !show;
+        if (show) visible += 1;
+    });
+    if (one('[data-notification-result]')) one('[data-notification-result]').textContent = `${visible} notifikasi`;
+    if (one('[data-notification-empty]')) one('[data-notification-empty]').hidden = visible > 0 || !one('[data-notification-error]').hidden;
+};
+all('[data-notification-filter]').forEach((button) => button.addEventListener('click', () => {
+    notificationQuickFilter = button.dataset.notificationFilter;
+    all('[data-notification-filter]').forEach((item) => { item.classList.toggle('active', item === button); item.setAttribute('aria-pressed', String(item === button)); });
+    filterNotifications();
+}));
+[one('[data-notification-search]'), one('[data-notification-type]'), one('[data-notification-period]')].filter(Boolean).forEach((control) => control.addEventListener(control.tagName === 'INPUT' ? 'input' : 'change', filterNotifications));
+const resetNotificationFilters = () => {
+    notificationQuickFilter = 'all';
+    if (one('[data-notification-search]')) one('[data-notification-search]').value = '';
+    [one('[data-notification-type]'), one('[data-notification-period]')].filter(Boolean).forEach((control) => { control.value = 'all'; });
+    all('[data-notification-filter]').forEach((item, index) => { item.classList.toggle('active', index === 0); item.setAttribute('aria-pressed', String(index === 0)); });
+    one('[data-notification-error]')?.setAttribute('hidden', '');
+    one('.notification-list')?.removeAttribute('hidden');
+    filterNotifications();
+};
+all('[data-notification-reset], [data-notification-reset-empty]').forEach((button) => button.addEventListener('click', resetNotificationFilters));
+const syncUnreadCount = () => {
+    const count = notificationRows.filter((row) => row.dataset.read === 'unread').length;
+    all('[data-unread-count], [data-topbar-unread]').forEach((node) => { node.textContent = count; node.hidden = count === 0; });
+};
+all('[data-notification-read]').forEach((button) => button.addEventListener('click', () => {
+    const row = button.closest('[data-notification-row]');
+    const unread = row.dataset.read === 'unread';
+    row.dataset.read = unread ? 'read' : 'unread';
+    row.classList.toggle('unread', !unread);
+    button.setAttribute('aria-label', unread ? 'Tandai belum dibaca' : 'Tandai dibaca');
+    syncUnreadCount();
+    filterNotifications();
+}));
+all('[data-mark-all-read], [data-dropdown-mark-read]').forEach((button) => button.addEventListener('click', () => {
+    notificationRows.forEach((row) => { row.dataset.read = 'read'; row.classList.remove('unread'); });
+    syncUnreadCount();
+    if (one('[data-notification-dropdown]')) one('[data-notification-dropdown]').hidden = true;
+}));
+one('[data-notification-error-demo]')?.addEventListener('click', () => { one('.notification-list').hidden = true; one('[data-notification-empty]').hidden = true; one('[data-notification-error]').hidden = false; });
+one('[data-notification-retry]')?.addEventListener('click', resetNotificationFilters);
+all('[data-notification-preference]').forEach((input) => input.addEventListener('change', () => { one('[data-preference-feedback]').textContent = 'Preferensi diperbarui untuk prototype.'; }));
+const notificationPreferences = one('[data-notification-preferences]');
+const preferencesBackdrop = one('[data-preferences-backdrop]');
+const notificationSettings = one('[data-notification-settings]');
+const setPreferencesOpen = (open) => {
+    if (!notificationPreferences) return;
+    notificationPreferences.hidden = !open;
+    preferencesBackdrop.hidden = !open;
+    notificationSettings?.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('preferences-open', open);
+    if (open) one('[data-close-preferences]', notificationPreferences)?.focus();
+};
+notificationSettings?.addEventListener('click', () => setPreferencesOpen(true));
+one('[data-close-preferences]')?.addEventListener('click', () => { setPreferencesOpen(false); notificationSettings?.focus(); });
+preferencesBackdrop?.addEventListener('click', () => setPreferencesOpen(false));
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && notificationPreferences && !notificationPreferences.hidden) setPreferencesOpen(false); });
+const notificationTrigger = one('[data-notification-trigger]');
+notificationTrigger?.addEventListener('click', () => {
+    const dropdown = one('[data-notification-dropdown]');
+    dropdown.hidden = !dropdown.hidden;
+    notificationTrigger.setAttribute('aria-expanded', String(!dropdown.hidden));
+});
+document.addEventListener('click', (event) => {
+    const dropdown = one('[data-notification-dropdown]');
+    if (dropdown && !dropdown.hidden && !dropdown.contains(event.target) && !notificationTrigger.contains(event.target)) { dropdown.hidden = true; notificationTrigger.setAttribute('aria-expanded', 'false'); }
+});
+const notificationToast = one('[data-notification-toast]');
+if (notificationToast && location.pathname === '/notifications') setTimeout(() => { notificationToast.hidden = false; }, 700);
+one('[data-close-notification-toast]')?.addEventListener('click', () => { notificationToast.hidden = true; });
+
+const mobileNotificationRows = all('[data-mobile-notification-row]');
+const syncMobileUnread = () => { if (one('[data-mobile-unread-count]')) one('[data-mobile-unread-count]').textContent = mobileNotificationRows.filter((row) => row.classList.contains('unread')).length; };
+all('[data-mobile-notification-filter]').forEach((button) => button.addEventListener('click', () => {
+    all('[data-mobile-notification-filter]').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    let visible = 0;
+    mobileNotificationRows.forEach((row) => { row.hidden = button.dataset.mobileNotificationFilter !== 'all' && row.dataset.type !== button.dataset.mobileNotificationFilter; if (!row.hidden) visible += 1; });
+    one('[data-mobile-notification-empty]').hidden = visible > 0;
+}));
+all('[data-mobile-notification-read]').forEach((button) => button.addEventListener('click', () => { button.closest('[data-mobile-notification-row]').classList.toggle('unread'); syncMobileUnread(); }));
+all('[data-mobile-mark-read]').forEach((button) => button.addEventListener('click', () => { mobileNotificationRows.forEach((row) => row.classList.remove('unread')); syncMobileUnread(); }));
 
 all('[data-dashboard-filter]').forEach((control) => control.addEventListener('change', () => {
     const header = one('.dashboard-page-header .eyebrow');
