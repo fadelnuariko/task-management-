@@ -51,7 +51,7 @@ class PhaseBRouteTest extends TestCase
     {
         $response = $this->get(route('prototype.dashboard'));
 
-        foreach (['Task aktif', 'Hari ini', 'Overdue', 'Menunggu tindakan', 'Mendekati SLA', 'Bukti belum lengkap', 'Update progres jatuh tempo', 'Subtask pribadi', 'Aktivitas terbaru', 'Sync center', 'Update task'] as $content) {
+        foreach (['Task aktif', 'Jatuh tempo hari ini', 'Terlambat', 'Menunggu tindakan', 'Mendekati SLA', 'Bukti belum lengkap', 'Update progres jatuh tempo', 'Subtask pribadi', 'Aktivitas terbaru', 'Sinkronisasi', 'Perbarui task'] as $content) {
             $response->assertOk()->assertSee($content);
         }
 

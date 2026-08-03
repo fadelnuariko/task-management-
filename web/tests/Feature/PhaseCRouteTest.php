@@ -9,7 +9,7 @@ class PhaseCRouteTest extends TestCase
     public function test_task_list_is_complete_and_responsive(): void
     {
         $r = $this->get(route('prototype.tasks'));
-        foreach (['Saya','Tim','Unit','Dibuat Saya','Dipantau','Saved filter','Status','Jenis','Prioritas','Owner','SLA','Approval','Bukti','Vendor','Periode','data-desktop-table','data-mobile-cards','Loading','Empty','Error','Offline cache','Unauthorized'] as $text) $r->assertOk()->assertSee($text, false);
+        foreach (['Saya','Tim','Unit','Dibuat saya','Dipantau','Filter tersimpan','Status','Jenis','Prioritas','Penanggung jawab','SLA','Persetujuan','Bukti','Vendor','Periode','data-desktop-table','data-mobile-cards','Memuat','Kosong','Galat','Cache offline','Tanpa akses'] as $text) $r->assertOk()->assertSee($text, false);
     }
 
     public function test_inbox_supports_every_assignment_action_and_reason_dialog(): void

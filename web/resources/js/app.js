@@ -1,5 +1,7 @@
 const one = (selector, root = document) => root.querySelector(selector);
 const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scrollToView = (element, block = 'start') => element?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block });
 
 const drawer = one('[data-mobile-drawer]');
 const drawerOpener = one('[data-drawer-open]');
@@ -51,13 +53,34 @@ all('[data-demo-action]').forEach((button) => button.addEventListener('click', (
     window.setTimeout(() => { toast.hidden = true; }, 2400);
 }));
 
-all('[role="tab"]').forEach((tab) => tab.addEventListener('click', () => {
-    all('[role="tab"]', tab.parentElement).forEach((item) => item.setAttribute('aria-selected', String(item === tab)));
-}));
+all('[role="tablist"]').forEach((tablist) => {
+    const tabs = all('[role="tab"]', tablist);
+    tabs.forEach((tab, index) => {
+        tab.tabIndex = tab.getAttribute('aria-selected') === 'true' || !tabs.some((item) => item.getAttribute('aria-selected') === 'true') && index === 0 ? 0 : -1;
+        tab.addEventListener('click', () => tabs.forEach((item) => {
+            item.setAttribute('aria-selected', String(item === tab));
+            item.tabIndex = item === tab ? 0 : -1;
+        }));
+        tab.addEventListener('keydown', (event) => {
+            const current = tabs.indexOf(tab);
+            const next = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? (current + 1) % tabs.length
+                : event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? (current - 1 + tabs.length) % tabs.length
+                    : event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : -1;
+            if (next < 0) return;
+            event.preventDefault();
+            tabs[next].focus();
+            tabs[next].click();
+        });
+    });
+});
+all('.tabs[role="group"]').forEach((group) => all('button', group).forEach((button) => button.addEventListener('click', () => {
+    all('button', group).forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+})));
 
 const entryTabs = all('[data-entry-tab]');
 entryTabs.forEach((tab) => tab.addEventListener('click', () => {
     const type = tab.dataset.entryTab;
+    entryTabs.forEach((item) => item.setAttribute('aria-pressed', String(item === tab)));
     all('[data-persona-type]').forEach((persona) => {
         persona.hidden = persona.dataset.personaType !== type;
     });
@@ -107,18 +130,31 @@ taskFilter?.addEventListener('input', () => {
     all('.task-table tbody tr,.task-mobile-card').forEach((item) => {
         item.hidden = !item.textContent.toLowerCase().includes(query);
     });
+    const visibleRows = all('.task-table tbody tr').filter((row) => !row.hidden).length;
+    if (one('[data-task-result-count]')) one('[data-task-result-count]').textContent = `${visibleRows} task ditampilkan`;
 });
+const taskSelections = all('[data-task-select]');
+const syncTaskSelection = () => {
+    const selected = taskSelections.filter((input) => input.checked).length;
+    const bar = one('[data-bulk-bar]');
+    const selectAll = one('[data-bulk-select-all]');
+    if (bar) bar.hidden = selected === 0;
+    if (one('[data-bulk-count]')) one('[data-bulk-count]').textContent = `${selected} dipilih`;
+    if (selectAll) {
+        selectAll.checked = selected === taskSelections.length && selected > 0;
+        selectAll.indeterminate = selected > 0 && selected < taskSelections.length;
+    }
+    all('[data-bulk-bar] button').forEach((button) => { button.disabled = selected === 0; });
+};
+taskSelections.forEach((input) => input.addEventListener('change', syncTaskSelection));
 one('[data-bulk-select-all]')?.addEventListener('change', (event) => {
-    const checked = event.currentTarget.checked;
-    const rows = all('.task-table tbody input[type="checkbox"]');
-    rows.forEach((input) => { input.checked = checked; });
-    const count = one('.bulk-bar span');
-    if (count) count.textContent = `${checked ? rows.length : 0} dipilih`;
+    taskSelections.forEach((input) => { input.checked = event.currentTarget.checked; });
+    syncTaskSelection();
 });
 one('[data-sort-tasks]')?.addEventListener('click', (event) => {
     const body = one('.task-table tbody');
     if (body) [...body.children].reverse().forEach((row) => body.append(row));
-    event.currentTarget.textContent = event.currentTarget.textContent.includes('terdekat') ? 'Urutkan: SLA terjauh' : 'Urutkan: SLA terdekat';
+    event.currentTarget.textContent = event.currentTarget.textContent.includes('terdekat') ? 'Urutkan: batas SLA terjauh' : 'Urutkan: batas SLA terdekat';
 });
 one('[data-saved-filter]')?.addEventListener('click', () => {
     if (!toast) return;
@@ -219,6 +255,7 @@ approvalConfirm?.addEventListener('click', () => {
     const dialog = one('[data-approval-dialog]');
     const choice = selectedApprovalDecision();
     one('[data-dialog-summary]').textContent = `${choice.closest('label').querySelector('b').textContent}. ${decisionImpact.textContent}`;
+    previousFocus = approvalConfirm;
     dialog.hidden = false;
     one('[data-cancel-decision]', dialog).focus();
 });
@@ -339,7 +376,7 @@ const setPreferencesOpen = (open) => {
 notificationSettings?.addEventListener('click', () => setPreferencesOpen(true));
 one('[data-close-preferences]')?.addEventListener('click', () => { setPreferencesOpen(false); notificationSettings?.focus(); });
 preferencesBackdrop?.addEventListener('click', () => setPreferencesOpen(false));
-document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && notificationPreferences && !notificationPreferences.hidden) setPreferencesOpen(false); });
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && notificationPreferences && !notificationPreferences.hidden) { setPreferencesOpen(false); notificationSettings?.focus(); } });
 const notificationTrigger = one('[data-notification-trigger]');
 notificationTrigger?.addEventListener('click', () => {
     const dropdown = one('[data-notification-dropdown]');
@@ -379,12 +416,14 @@ adminSave?.addEventListener('click', () => { setAdminDirty(false); adminSaveStat
 adminDiscard?.addEventListener('click', () => { setAdminDirty(false); });
 all('[data-open-admin-dialog], [data-admin-action]').forEach((button) => button.addEventListener('click', () => {
     if (button.closest('[data-admin-dialog]') || !adminDialog) return;
+    previousFocus = button;
     adminDialog.hidden = false;
     one('input', adminDialog)?.focus();
 }));
-one('[data-close-admin-dialog]')?.addEventListener('click', () => { adminDialog.hidden = true; });
+one('[data-close-admin-dialog]')?.addEventListener('click', () => { adminDialog.hidden = true; previousFocus?.focus(); });
 one('[data-save-admin-dialog]')?.addEventListener('click', () => {
     adminDialog.hidden = true;
+    previousFocus?.focus();
     const toast = one('[data-component="toast"]');
     if (toast) { toast.hidden = false; one('strong', toast).textContent = 'Simulasi tersimpan'; one('span', toast).textContent = 'Tidak ada data persisten yang diubah.'; setTimeout(() => { toast.hidden = true; }, 2400); }
 });
@@ -409,7 +448,7 @@ one('[data-admin-reset]')?.addEventListener('click', () => {
 one('[data-admin-state-demo]')?.addEventListener('click', () => {
     const state = one('[data-admin-empty]');
     state.hidden = !state.hidden;
-    if (!state.hidden) { state.innerHTML = '<span class="material-symbols-rounded">inbox</span><h2>Empty</h2><p>Belum ada konfigurasi untuk filter ini.</p>'; state.scrollIntoView({ behavior: 'smooth' }); }
+    if (!state.hidden) { state.innerHTML = '<span class="material-symbols-rounded">inbox</span><h2>Kosong</h2><p>Belum ada konfigurasi untuk filter ini.</p>'; scrollToView(state); }
 });
 all('[data-template-tab]').forEach((button) => button.addEventListener('click', () => {
     all('[data-template-tab]').forEach((item) => item.removeAttribute('aria-current'));
@@ -451,7 +490,7 @@ if (createWizard) {
     all('input,textarea,select',createWizard).forEach(field=>field.addEventListener('input',renderCreate));
     navs.forEach(nav=>nav.addEventListener('click',()=>{if(!nav.disabled){step=Number(nav.dataset.createNav);renderCreate();}}));
     one('[data-create-prev]').addEventListener('click',()=>{step=Math.max(1,step-1);renderCreate();});
-    one('[data-create-next]').addEventListener('click',()=>{if(!validStep()){renderCreate();return;}if(step<count){step+=1;renderCreate();one('.create-wizard-layout').scrollIntoView({behavior:'smooth',block:'start'});return;}one('[data-create-success]').hidden=false;one('[data-create-success]').scrollIntoView({behavior:'smooth',block:'center'});});
+    one('[data-create-next]').addEventListener('click',()=>{if(!validStep()){renderCreate();return;}if(step<count){step+=1;renderCreate();scrollToView(one('.create-wizard-layout'));return;}one('[data-create-success]').hidden=false;scrollToView(one('[data-create-success]'),'center');});
     one('[data-create-jump-review]').addEventListener('click',()=>{step=count;renderCreate();});
     renderCreate();
 }
@@ -485,10 +524,10 @@ if (flowWizard) {
     steps.forEach((step) => one('[data-flow-step-confirm]', step).addEventListener('change', renderFlowStep));
     one('[data-flow-prev]').addEventListener('click', () => { current = Math.max(1, current - 1); renderFlowStep(); });
     one('[data-flow-next]').addEventListener('click', () => {
-        if (current < count) { current += 1; renderFlowStep(); one('.flow-wizard-stage').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+        if (current < count) { current += 1; renderFlowStep(); scrollToView(one('.flow-wizard-stage')); return; }
         one('[data-flow-result]').hidden = false;
         one('[data-flow-progress-label]').textContent = 'Selesai';
-        one('[data-flow-result]').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        scrollToView(one('[data-flow-result]'), 'center');
     });
     renderFlowStep();
 }
@@ -540,8 +579,11 @@ one('[data-report-table-search]')?.addEventListener('input', (event) => {
 all('[data-report-demo-state]').forEach((button) => button.addEventListener('click', () => {
     const panel = one('[data-report-state-panel]'), state = button.dataset.reportDemoState;
     panel.hidden = false;
+    panel.setAttribute('role', state === 'error' ? 'alert' : 'status');
+    panel.tabIndex = -1;
     panel.innerHTML = `<span class="material-symbols-rounded">${state === 'loading' ? 'hourglass_top' : state === 'error' ? 'cloud_off' : state === 'no-access' ? 'lock' : 'inbox'}</span><h2>${state === 'no-access' ? 'No-access' : state[0].toUpperCase()+state.slice(1)}</h2><p>State laporan prototype untuk QA.</p>`;
-    panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    scrollToView(panel, 'center');
+    panel.focus();
 }));
 const auditRows = all('[data-audit-row]');
 one('[data-audit-search]')?.addEventListener('input', (event) => {
@@ -704,13 +746,46 @@ syncStates.forEach((state) => state.addEventListener('click', () => {
     }
 }));
 
-const focusable = (root) => all('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])', root).filter((el) => !el.hidden);
-document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-        if (modal && !modal.hidden) setModal(false);
-        else if (drawer && !drawer.hidden) setDrawer(false);
+const focusable = (root) => all('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])', root)
+    .filter((element) => !element.hidden && element.getClientRects().length);
+all('.material-symbols-rounded').forEach((icon) => icon.setAttribute('aria-hidden', 'true'));
+all('.breadcrumbs').forEach((breadcrumb) => {
+    if (!breadcrumb.hasAttribute('aria-label')) breadcrumb.setAttribute('aria-label', 'Breadcrumb');
+    all('span', breadcrumb).filter((span) => span.textContent.trim() === '/').forEach((separator) => separator.setAttribute('aria-hidden', 'true'));
+});
+all('table').forEach((table) => {
+    if (!one('caption', table)) {
+        const caption = document.createElement('caption');
+        caption.className = 'sr-only';
+        caption.textContent = table.closest('section,div')?.querySelector('h2,h3')?.textContent || 'Tabel data';
+        table.prepend(caption);
     }
-    const activeOverlay = modal && !modal.hidden ? modal : drawer && !drawer.hidden ? drawer : null;
+    all('thead th', table).forEach((header) => header.setAttribute('scope', 'col'));
+});
+all('input[placeholder]:not([aria-label])').forEach((input) => input.setAttribute('aria-label', input.placeholder));
+const openOverlays = () => [modal, drawer, assignmentDialog, one('[data-approval-dialog]'), adminDialog, notificationPreferences]
+    .filter((overlay) => overlay && !overlay.closest('[hidden]'));
+const closeOverlay = (overlay) => {
+    if (overlay === modal) setModal(false);
+    else if (overlay === drawer) setDrawer(false);
+    else {
+        overlay.hidden = true;
+        if (overlay === notificationPreferences) {
+            preferencesBackdrop.hidden = true;
+            document.body.classList.remove('preferences-open');
+            notificationSettings?.setAttribute('aria-expanded', 'false');
+        }
+        document.body.style.overflow = '';
+        previousFocus?.focus();
+    }
+};
+document.addEventListener('keydown', (event) => {
+    const activeOverlay = openOverlays().at(-1);
+    if (event.key === 'Escape' && activeOverlay) {
+        event.preventDefault();
+        closeOverlay(activeOverlay);
+        return;
+    }
     if (event.key !== 'Tab' || !activeOverlay) return;
     const items = focusable(activeOverlay);
     if (!items.length) return;

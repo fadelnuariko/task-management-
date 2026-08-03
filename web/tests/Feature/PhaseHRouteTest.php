@@ -16,8 +16,11 @@ class PhaseHRouteTest extends TestCase
     public function test_operational_report_has_summary_charts_drilldown_breakdowns_and_states(): void
     {
         $r=$this->get('/reports/tasks')->assertOk();
-        foreach(['Laporan operasional','Ringkasan kinerja','Task masuk vs selesai','Breakdown status','Kategori pekerjaan','Kinerja unit','Prioritas','Kepatuhan SLA','Drill-down task','Empty','Loading','Error','No-access'] as $text) $r->assertSee($text);
-        $r->assertSee('data-report-chart',false)->assertSee('data-report-table',false)->assertSee('data-report-state',false);
+        foreach(['Laporan operasional','Ringkasan kinerja','Task masuk vs selesai','Status 142 task periode ini','Kategori pekerjaan','Kinerja unit','Prioritas','Kepatuhan SLA','Rincian task'] as $text) $r->assertSee($text);
+        $r->assertSee('data-report-chart',false)->assertSee('data-report-table',false)->assertDontSee('data-report-demo-state',false);
+        $qa=$this->get('/reports/tasks?qa=1')->assertOk();
+        foreach(['Kosong','Memuat','Galat','Tanpa akses'] as $text) $qa->assertSee($text);
+        $qa->assertSee('data-report-state',false);
     }
 
     public function test_sla_report_is_balanced_and_avoids_misleading_individual_ranking(): void

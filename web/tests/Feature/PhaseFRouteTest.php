@@ -10,7 +10,7 @@ class PhaseFRouteTest extends TestCase
     {
         $r = $this->get(route('prototype.notifications'));
 
-        foreach (['Pusat tindakan','Belum dibaca','Tandai semua dibaca','Assignment','Mention','Komentar','Bukti','SLA','Approval','Jadwal','Perubahan penting','Empty state','Error state'] as $text) {
+        foreach (['Pusat tindakan','Belum dibaca','Tandai semua dibaca','Assignment','Mention','Komentar','Bukti','SLA','Approval','Jadwal','Perubahan penting','Belum ada hasil','Gagal memuat'] as $text) {
             $r->assertOk()->assertSee($text);
         }
 

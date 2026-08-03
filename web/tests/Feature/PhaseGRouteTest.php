@@ -9,7 +9,7 @@ class PhaseGRouteTest extends TestCase
     public static function routes(): array
     {
         return [
-            'organization' => ['/admin/organization',['Hierarki organisasi','Berada di bawah','Unit di bawahnya','Tim lintas unit','Struktur besar','Unauthorized','Histori tetap aman']],
+            'organization' => ['/admin/organization',['Hierarki organisasi','Berada di bawah','Unit di bawahnya','Tim lintas unit','Struktur besar','Tanpa akses','Histori tetap aman']],
             'users' => ['/admin/users',['Pengguna internal dan eksternal','Multiple membership','Subtree','Multi-unit','Expired','Revoked']],
             'external' => ['/admin/external-organizations',['Vendor dan stakeholder','Kontrak','Koordinator','Masa akses','Klasifikasi','ownership organisasi']],
             'templates' => ['/admin/task-templates',['Template task','Metadata','Subtask','Checklist','Preview task','Draft','Published','Archived','Snapshot']],

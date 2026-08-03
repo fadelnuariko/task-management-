@@ -94,7 +94,7 @@ class PrototypeRouteTest extends TestCase
             ->assertSee('Notifikasi')
             ->assertSee('Profil')
             ->assertSee('Online')
-            ->assertSee('Sync center')
+            ->assertSee('Pusat sinkronisasi')
             ->assertSee('/mobile/sync', false)
             ->assertDontSee('href="#"', false);
     }

@@ -32,6 +32,7 @@ class PhaseKVerificationTest extends TestCase
             $dom = new DOMDocument();
             @$dom->loadHTML($html);
             $this->assertCount(1, $dom->getElementsByTagName('h1'), "$url must have exactly one h1");
+            $this->assertCount(1, $dom->getElementsByTagName('main'), "$url must have exactly one main landmark");
             $this->assertStringContainsString('/build/assets/app-', $html, "$url must load built Vite assets");
         }
     }
