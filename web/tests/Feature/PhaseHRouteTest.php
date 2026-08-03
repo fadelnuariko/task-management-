@@ -32,4 +32,13 @@ class PhaseHRouteTest extends TestCase
         foreach(['Audit trail','Actor','Objek','Event','Unit','Waktu','Sensitivity','Before','After','Timestamp','Reason','Device / source','Immutable','Scoped','Masked'] as $text) $r->assertSee($text);
         $r->assertSee('data-audit-row',false)->assertSee('data-audit-detail',false)->assertDontSee('Edit event')->assertDontSee('Hapus event');
     }
+
+    public function test_phase_h_backlog_is_browser_verified(): void
+    {
+        $backlog=file_get_contents(base_path('../backlog_prototype.md'));
+        $phase=explode('# Fase I',explode('# Fase H',$backlog,2)[1],2)[0];
+
+        $this->assertStringNotContainsString('- [ ]', $phase);
+        $this->assertStringContainsString('browser-verified melalui Cloudflare Tunnel', $phase);
+    }
 }

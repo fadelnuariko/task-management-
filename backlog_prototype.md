@@ -586,36 +586,43 @@ Semua layar utama wajib diverifikasi pada `390 × 844` dan `1440 × 900`. Shell 
 
 **Route:** `/reports`
 
-- [ ] Katalog laporan: task, SLA, workload, produktivitas, progres, bukti, approval, recurring task, vendor, audit.
-- [ ] Filter kategori, unit, wilayah, periode, prioritas, status.
-- [ ] Saved filter dan scheduled internal report sebagai simulasi.
-- [ ] Export PDF, Excel, CSV sebagai aksi prototype.
+- [x] Katalog laporan: task, SLA, workload, produktivitas, progres, bukti, approval, recurring task, vendor, audit.
+- [x] Filter kategori, unit, wilayah, periode, prioritas, status.
+- [x] Saved filter dan scheduled internal report sebagai simulasi.
+- [x] Export PDF, Excel, CSV sebagai aksi prototype.
 
 ## H2. Detail laporan operasional
 
 **Route:** `/reports/tasks`
 
-- [ ] Summary, chart statis, tabel drill-down.
-- [ ] Breakdown status, kategori, unit, prioritas, SLA.
-- [ ] Empty, loading, error, dan no-access.
+- [x] Summary, chart statis, tabel drill-down.
+- [x] Breakdown status, kategori, unit, prioritas, SLA.
+- [x] Empty, loading, error, dan no-access.
 
 ## H3. Laporan SLA
 
 **Route:** `/reports/sla`
 
-- [ ] Compliance, response time, completion time, approval time.
-- [ ] Active versus paused time.
-- [ ] Breach reasons dan unit/vendor comparison.
-- [ ] Hindari ranking individu hanya dari jumlah task selesai.
+- [x] Compliance, response time, completion time, approval time.
+- [x] Active versus paused time.
+- [x] Breach reasons dan unit/vendor comparison.
+- [x] Hindari ranking individu hanya dari jumlah task selesai.
 
 ## H4. Audit trail
 
 **Route:** `/audit`
 
-- [ ] Filter actor, objek, event, unit, waktu, dan sensitivity.
-- [ ] Before/after, timestamp, actor, reason, device/source visual.
-- [ ] Event immutable tidak memiliki edit/delete.
-- [ ] Detail audit tetap scoped dan masked.
+- [x] Filter actor, objek, event, unit, waktu, dan sensitivity.
+- [x] Before/after, timestamp, actor, reason, device/source visual.
+- [x] Event immutable tidak memiliki edit/delete.
+- [x] Detail audit tetap scoped dan masked.
+
+### Verifikasi Fase H
+
+- [x] Katalog, laporan operasional, laporan SLA, dan audit browser-verified melalui Cloudflare Tunnel.
+- [x] Search katalog, drill-down, filter, demo-state, dan detail audit berfungsi.
+- [x] Seluruh halaman memiliki satu `h1` dan tidak memiliki page-level horizontal overflow.
+- [x] Asset publik merespons HTTP 200; console tidak memiliki error relevan.
 
 ---
 
