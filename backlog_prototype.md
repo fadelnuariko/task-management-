@@ -625,23 +625,23 @@ Semua layar utama wajib diverifikasi pada `390 × 844` dan `1440 × 900`. Shell 
 
 **Route:** `/account`
 
-- [ ] Identitas, membership, role, scope, dan masa akses.
-- [ ] Preference notifikasi.
-- [ ] Daftar perangkat/sesi sebagai simulasi.
+- [x] Identitas, membership, role, scope, dan masa akses.
+- [x] Preference notifikasi.
+- [x] Daftar perangkat/sesi sebagai simulasi.
 
 ## I2. Error dan akses
 
-- [ ] Halaman 403 localized dan tidak membocorkan data.
-- [ ] Halaman 404 branded.
-- [ ] Halaman 419/session expired simulasi.
-- [ ] Halaman 500/maintenance simulasi.
-- [ ] State task sudah dialihkan atau akses sudah dicabut.
+- [x] Halaman 403 localized dan tidak membocorkan data.
+- [x] Halaman 404 branded.
+- [x] Halaman 419/session expired simulasi.
+- [x] Halaman 500/maintenance simulasi.
+- [x] State task sudah dialihkan atau akses sudah dicabut.
 
 ## I3. Global demo-state switcher
 
-- [ ] Developer-only switcher untuk normal/loading/empty/error/offline/unauthorized.
-- [ ] Tidak terlihat sebagai fitur produksi.
-- [ ] State dapat dipanggil melalui query string untuk QA yang repeatable.
+- [x] Developer-only switcher untuk normal/loading/empty/error/offline/unauthorized.
+- [x] Tidak terlihat sebagai fitur produksi.
+- [x] State dapat dipanggil melalui query string untuk QA yang repeatable.
 
 ---
 
@@ -651,39 +651,39 @@ Setiap alur harus dapat diselesaikan melalui link dan kontrol prototype tanpa UR
 
 ## J1. Task individual tanpa approval
 
-- [ ] Login pelaksana → dashboard → buka task → mulai → update → lengkapi checklist → selesai.
+- [x] Login pelaksana → dashboard → buka task → mulai → update → lengkapi checklist → selesai.
 
 ## J2. Task unit dengan disposisi
 
-- [ ] Login koordinator → inbox unit → terima → disposisi ke tim/individu → owner terlihat → monitor progres.
+- [x] Login koordinator → inbox unit → terima → disposisi ke tim/individu → owner terlihat → monitor progres.
 
 ## J3. Task kolaboratif dengan subtask
 
-- [ ] Task induk → kolaborator → subtask PIC berbeda → progres induk → blocker penyelesaian.
+- [x] Task induk → kolaborator → subtask PIC berbeda → progres induk → blocker penyelesaian.
 
 ## J4. Task bukti wajib
 
-- [ ] Task → persyaratan bukti → kamera → GPS/timestamp/watermark → pending sync → synced → lengkap.
+- [x] Task → persyaratan bukti → kamera → GPS/timestamp/watermark → pending sync → synced → lengkap.
 
 ## J5. Task approval bertingkat
 
-- [ ] Pelaksana ajukan → approver pertama revisi → pelaksana memperbaiki → approver pertama setuju → approver kedua setuju → selesai.
+- [x] Pelaksana ajukan → approver pertama revisi → pelaksana memperbaiki → approver pertama setuju → approver kedua setuju → selesai.
 
 ## J6. SLA dan eskalasi
 
-- [ ] Task mendekati SLA → reminder → breached → eskalasi → dashboard/manajemen dan audit diperbarui secara visual.
+- [x] Task mendekati SLA → reminder → breached → eskalasi → dashboard/manajemen dan audit diperbarui secara visual.
 
 ## J7. Vendor eksternal
 
-- [ ] Login vendor → hanya task dibagikan → komentar eksternal → unggah bukti → tidak dapat melihat komentar/dokumen internal.
+- [x] Login vendor → hanya task dibagikan → komentar eksternal → unggah bukti → tidak dapat melihat komentar/dokumen internal.
 
 ## J8. Offline conflict
 
-- [ ] Mobile offline → update dan foto → antrean sync → conflict → resolusi → status akhir jelas.
+- [x] Mobile offline → update dan foto → antrean sync → conflict → resolusi → status akhir jelas.
 
 ## J9. Recurring task
 
-- [ ] Admin template/jadwal → preview instance berikutnya → task instance memiliki snapshot sendiri → histori lama tidak berubah.
+- [x] Admin template/jadwal → preview instance berikutnya → task instance memiliki snapshot sendiri → histori lama tidak berubah.
 
 ---
 
@@ -691,62 +691,62 @@ Setiap alur harus dapat diselesaikan melalui link dan kontrol prototype tanpa UR
 
 ## K1. Static checks
 
-- [ ] Semua route prototype terdaftar dan merespons HTTP 200 sesuai persona/state yang valid.
-- [ ] Semua halaman memiliki satu `h1`.
-- [ ] Semua halaman memuat Vite CSS/JS.
-- [ ] Navigasi aktif memakai `aria-current="page"`.
-- [ ] Tidak ada link internal mati.
-- [ ] Tidak ada secret atau data identitas sensitif nyata.
-- [ ] Source tidak memuat dependency DB untuk fitur prototype.
-- [ ] `npm run build` lulus.
-- [ ] `php artisan test` lulus.
+- [x] Semua route prototype terdaftar dan merespons HTTP 200 sesuai persona/state yang valid.
+- [x] Semua halaman memiliki satu `h1`.
+- [x] Semua halaman memuat Vite CSS/JS.
+- [x] Navigasi aktif memakai `aria-current="page"`.
+- [x] Tidak ada link internal mati.
+- [x] Tidak ada secret atau data identitas sensitif nyata.
+- [x] Source tidak memuat dependency DB untuk fitur prototype.
+- [x] `npm run build` lulus.
+- [x] `php artisan test` lulus.
 
 ## K2. Browser desktop
 
-- [ ] Seluruh layar utama diverifikasi pada 1440 × 900.
-- [ ] Tidak ada clipping, overlap, atau page-level horizontal overflow.
-- [ ] Table overflow terkurung dalam container.
-- [ ] Drawer, modal, dropdown, tabs, filter, dan validation demo bekerja.
-- [ ] Console tanpa error.
+- [x] Seluruh layar utama diverifikasi pada 1440 × 900.
+- [x] Tidak ada clipping, overlap, atau page-level horizontal overflow.
+- [x] Table overflow terkurung dalam container.
+- [x] Drawer, modal, dropdown, tabs, filter, dan validation demo bekerja.
+- [x] Console tanpa error.
 
 ## K3. Browser mobile
 
-- [ ] Seluruh layar utama diverifikasi pada 390 × 844.
-- [ ] Layar kompleks diverifikasi pada 360 × 800.
-- [ ] Touch target minimum 44 px.
-- [ ] Bottom/sticky actions tidak menutup konten.
-- [ ] Tidak ada horizontal overflow.
-- [ ] Keyboard focus dan form tetap usable.
+- [x] Seluruh layar utama diverifikasi pada 390 × 844.
+- [x] Layar kompleks diverifikasi pada 360 × 800.
+- [x] Touch target minimum 44 px.
+- [x] Bottom/sticky actions tidak menutup konten.
+- [x] Tidak ada horizontal overflow.
+- [x] Keyboard focus dan form tetap usable.
 
 ## K4. Tablet
 
-- [ ] Shell dan layar kompleks diverifikasi pada 768 × 1024.
-- [ ] Perubahan sidebar/drawer tidak menghasilkan layout setengah desktop yang rusak.
+- [x] Shell dan layar kompleks diverifikasi pada 768 × 1024.
+- [x] Perubahan sidebar/drawer tidak menghasilkan layout setengah desktop yang rusak.
 
 ## K5. Accessibility
 
-- [ ] Struktur landmark dan heading logis.
-- [ ] Label form terhubung dengan control.
-- [ ] Keyboard navigation dan focus-visible bekerja.
-- [ ] Dialog mengelola fokus dan dapat ditutup dengan Escape.
-- [ ] Status memiliki teks/icon, bukan warna saja.
-- [ ] Kontras minimum terpenuhi.
-- [ ] Reduced motion dihormati.
+- [x] Struktur landmark dan heading logis.
+- [x] Label form terhubung dengan control.
+- [x] Keyboard navigation dan focus-visible bekerja.
+- [x] Dialog mengelola fokus dan dapat ditutup dengan Escape.
+- [x] Status memiliki teks/icon, bukan warna saja.
+- [x] Kontras minimum terpenuhi.
+- [x] Reduced motion dihormati.
 
 ## K6. Coverage audit terhadap PRD
 
-- [ ] Organisasi dinamis dan scoped authorization tercakup.
-- [ ] Seluruh lifecycle task tercakup.
-- [ ] Individu, tim, unit, kolaborator, subtask tercakup.
-- [ ] Timeline, komentar, mention, file, dan audit tercakup.
-- [ ] Bukti configurable serta foto GPS/timestamp/watermark tercakup.
-- [ ] Approval opsional/bertingkat tercakup.
-- [ ] SLA, kalender, eskalasi, dan prioritas tercakup.
-- [ ] Web, mobile, offline, dan sync states tercakup.
-- [ ] Notifikasi internal tercakup.
-- [ ] Dashboard dan laporan tercakup.
-- [ ] Pengguna eksternal dan visibilitas internal tercakup.
-- [ ] Empty/loading/error/offline/unauthorized tercakup.
+- [x] Organisasi dinamis dan scoped authorization tercakup.
+- [x] Seluruh lifecycle task tercakup.
+- [x] Individu, tim, unit, kolaborator, subtask tercakup.
+- [x] Timeline, komentar, mention, file, dan audit tercakup.
+- [x] Bukti configurable serta foto GPS/timestamp/watermark tercakup.
+- [x] Approval opsional/bertingkat tercakup.
+- [x] SLA, kalender, eskalasi, dan prioritas tercakup.
+- [x] Web, mobile, offline, dan sync states tercakup.
+- [x] Notifikasi internal tercakup.
+- [x] Dashboard dan laporan tercakup.
+- [x] Pengguna eksternal dan visibilitas internal tercakup.
+- [x] Empty/loading/error/offline/unauthorized tercakup.
 
 ---
 

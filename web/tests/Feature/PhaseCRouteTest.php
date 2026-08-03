@@ -21,7 +21,7 @@ class PhaseCRouteTest extends TestCase
     public function test_create_task_covers_the_full_prd_configuration(): void
     {
         $r = $this->get(route('prototype.tasks.create'));
-        foreach (['Manual','Template','Judul','Deskripsi','Tujuan','Output','Individu','Tim','Unit','Owner','Koordinator','Kolaborator','Observer','Wilayah','Proyek','Aset','Kontrak','Lokasi','Manual','Terhitung','Hybrid','Override','Berulang','Kalender SLA','Eskalasi','Bukti','Tanpa approval','Approval tunggal','Approval bertingkat','Klasifikasi','Preview task','Draft','Validasi','Loading','Error'] as $text) $r->assertOk()->assertSee($text);
+        foreach (['Manual','Template','Judul','Deskripsi','Tujuan','Output','Individu','Tim','Unit','Owner','Koordinator','Kolaborator','Observer','Wilayah','Proyek','Aset','Kontrak','Lokasi','Manual','Terhitung','Hybrid','Override','Berulang','Kalender SLA','Eskalasi','Bukti','Tanpa approval','Approval tunggal','Approval bertingkat','Klasifikasi','Live preview','Draft','Validasi','Loading','Error'] as $text) $r->assertOk()->assertSee($text);
     }
 
     public function test_task_overview_has_identity_context_progress_and_lifecycle_actions(): void

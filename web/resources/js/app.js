@@ -32,6 +32,16 @@ all('[data-modal-open]').forEach((button) => button.addEventListener('click', ()
     setModal(true);
 }));
 all('[data-modal-close]').forEach((button) => button.addEventListener('click', () => setModal(false)));
+document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (drawer && !drawer.hidden) return setDrawer(false);
+    if (modal && !modal.hidden) return setModal(false);
+    const openDialog = one('[data-assignment-dialog]:not([hidden]),[data-approval-dialog]:not([hidden]),[data-admin-dialog]:not([hidden])');
+    if (!openDialog) return;
+    openDialog.hidden = true;
+    document.body.style.overflow = '';
+    previousFocus?.focus();
+});
 
 const toast = one('[data-component="toast"]');
 all('[data-demo-action]').forEach((button) => button.addEventListener('click', () => {
@@ -416,6 +426,138 @@ const updatePriorityRecommendation = () => {
     if (one('[data-priority-result] b')) one('[data-priority-result] b').textContent = `${level} · skor ${score}`;
 };
 [one('[data-impact]'), one('[data-urgency]')].filter(Boolean).forEach((select) => select.addEventListener('change', updatePriorityRecommendation));
+
+const createWizard = one('[data-create-wizard]');
+if (createWizard) {
+    let step = 1;
+    const count = Number(createWizard.dataset.stepCount), steps = all('[data-create-step]', createWizard), navs = all('[data-create-nav]', createWizard);
+    const value = (selector) => one(selector, createWizard)?.value || '';
+    const syncCreatePreview = () => {
+        const map = [['[data-preview-title]','[data-create-title]'],['[data-preview-category]','[data-create-category]'],['[data-preview-unit]','[data-create-unit]'],['[data-preview-owner]','[data-create-owner]'],['[data-preview-sla]','[data-create-sla]']];
+        map.forEach(([target,source]) => all(target,createWizard).forEach((node)=>{node.textContent=value(source);}));
+        const priority=value('[data-create-priority]'), approval=value('[data-create-approval]');
+        all('[data-preview-priority]',createWizard).forEach(n=>n.textContent=priority.split(' · ')[0]); all('[data-preview-approval]',createWizard).forEach(n=>n.textContent=approval.replace('Approval ',''));
+        [['[data-review-title]','[data-create-title]'],['[data-review-category]','[data-create-category]'],['[data-review-owner]','[data-create-owner]'],['[data-review-priority]','[data-create-priority]'],['[data-review-sla]','[data-create-sla]'],['[data-review-approval]','[data-create-approval]']].forEach(([target,source])=>{const n=one(target,createWizard);if(n)n.textContent=value(source);});
+    };
+    const validStep = () => all('input[required],textarea[required],select[required]', steps[step-1]).every((field)=>field.value.trim() && (field.type !== 'checkbox' || field.checked));
+    const renderCreate = () => {
+        steps.forEach((panel,i)=>panel.hidden=i+1!==step);
+        navs.forEach((nav,i)=>{const n=i+1;if(n===step)nav.setAttribute('aria-current','step');else nav.removeAttribute('aria-current');nav.disabled=n>step;nav.classList.toggle('done',n<step);one('small',nav).textContent=n===step?'Saat ini':n<step?'Selesai':['Sumber dan hasil','Owner dan peserta','Unit dan lokasi','Prioritas dan jadwal','Bukti dan akses','Periksa dan buat'][i];});
+        one('[data-create-prev]').disabled=step===1; const next=one('[data-create-next]'); next.disabled=!validStep();
+        next.innerHTML=step===count?'Buat task<span class="material-symbols-rounded">task_alt</span>':'Berikutnya<span class="material-symbols-rounded">arrow_forward</span>';
+        one('[data-create-action-title]').textContent=one('h2',steps[step-1]).textContent; one('[data-create-feedback]').textContent=validStep()?(step===count?'Siap membuat task simulasi.':'Langkah lengkap · lanjutkan.'):'Lengkapi field wajib untuk melanjutkan.';
+        one('[data-create-draft-status]').textContent=`Draft · langkah ${step}/${count}`; one('[data-preview-step]').textContent=`${step}/${count}`; one('[data-preview-progress]').style.width=`${step/count*100}%`; syncCreatePreview();
+    };
+    all('input,textarea,select',createWizard).forEach(field=>field.addEventListener('input',renderCreate));
+    navs.forEach(nav=>nav.addEventListener('click',()=>{if(!nav.disabled){step=Number(nav.dataset.createNav);renderCreate();}}));
+    one('[data-create-prev]').addEventListener('click',()=>{step=Math.max(1,step-1);renderCreate();});
+    one('[data-create-next]').addEventListener('click',()=>{if(!validStep()){renderCreate();return;}if(step<count){step+=1;renderCreate();one('.create-wizard-layout').scrollIntoView({behavior:'smooth',block:'start'});return;}one('[data-create-success]').hidden=false;one('[data-create-success]').scrollIntoView({behavior:'smooth',block:'center'});});
+    one('[data-create-jump-review]').addEventListener('click',()=>{step=count;renderCreate();});
+    renderCreate();
+}
+
+const flowWizard = one('[data-flow-wizard]');
+if (flowWizard) {
+    let current = 1;
+    const count = Number(flowWizard.dataset.flowCount);
+    const steps = all('[data-flow-wizard-step]', flowWizard);
+    const navs = all('[data-flow-wizard-nav]', flowWizard);
+    const renderFlowStep = () => {
+        steps.forEach((step) => { step.hidden = Number(step.dataset.flowWizardStep) !== current; });
+        navs.forEach((nav, index) => {
+            const number = index + 1, done = one('[data-flow-step-confirm]', steps[index])?.checked;
+            if (number === current) nav.setAttribute('aria-current', 'step'); else nav.removeAttribute('aria-current');
+            nav.disabled = number > current && !one('[data-flow-step-confirm]', steps[number - 2])?.checked;
+            one('small', nav).textContent = done ? 'Selesai' : number === current ? 'Saat ini' : number < current ? 'Perlu ditinjau' : 'Belum dibuka';
+            one('i', nav).textContent = done ? 'check_circle' : number === current ? 'radio_button_checked' : 'radio_button_unchecked';
+            nav.classList.toggle('done', Boolean(done));
+        });
+        const confirm = one('[data-flow-step-confirm]', steps[current - 1]);
+        one('[data-flow-prev]').disabled = current === 1;
+        one('[data-flow-next]').disabled = !confirm.checked;
+        one('[data-flow-next]').innerHTML = current === count ? 'Selesaikan alur<span class="material-symbols-rounded">verified</span>' : 'Berikutnya<span class="material-symbols-rounded">arrow_forward</span>';
+        one('[data-flow-progress-current]').textContent = current;
+        one('[data-flow-progress-label]').textContent = navs.filter((_, i) => one('[data-flow-step-confirm]', steps[i])?.checked).length ? 'Sedang berjalan' : 'Belum dimulai';
+        one('[data-flow-action-title]').textContent = one('h2', steps[current - 1]).textContent;
+        one('[data-flow-action-copy]').textContent = confirm.checked ? (current === count ? 'Siap menyelesaikan alur' : 'Checkpoint selesai · lanjutkan') : 'Selesaikan checkpoint untuk melanjutkan';
+    };
+    navs.forEach((nav) => nav.addEventListener('click', () => { if (!nav.disabled) { current = Number(nav.dataset.flowWizardNav); renderFlowStep(); } }));
+    steps.forEach((step) => one('[data-flow-step-confirm]', step).addEventListener('change', renderFlowStep));
+    one('[data-flow-prev]').addEventListener('click', () => { current = Math.max(1, current - 1); renderFlowStep(); });
+    one('[data-flow-next]').addEventListener('click', () => {
+        if (current < count) { current += 1; renderFlowStep(); one('.flow-wizard-stage').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+        one('[data-flow-result]').hidden = false;
+        one('[data-flow-progress-label]').textContent = 'Selesai';
+        one('[data-flow-result]').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    renderFlowStep();
+}
+
+const accountToast = (copy = 'Aksi tidak dipersistenkan.') => {
+    const toast = one('[data-account-toast]'); if (!toast) return;
+    one('span:last-child', toast).textContent = copy; toast.hidden = false;
+    clearTimeout(window.accountToastTimer); window.accountToastTimer = setTimeout(() => { toast.hidden = true; }, 2500);
+};
+all('[data-account-preference] input:not(:disabled)').forEach((input) => input.addEventListener('change', () => {
+    one('[data-account-feedback]').textContent = 'Preferensi diperbarui untuk sesi demo.';
+    accountToast('Preferensi notifikasi diperbarui (simulasi).');
+}));
+all('[data-revoke-session]').forEach((button) => button.addEventListener('click', () => {
+    const session = button.closest('article'); button.disabled = true; button.textContent = 'Dicabut'; session.classList.add('revoked');
+    accountToast('Sesi perangkat dicabut (simulasi).');
+}));
+all('[data-account-action], [data-system-contact]').forEach((button) => button.addEventListener('click', () => accountToast()));
+one('[data-qa-close]')?.addEventListener('click', () => one('.qa-state-switcher')?.remove());
+
+const showReportToast = (copy) => {
+    const toast = one('[data-report-toast]');
+    if (!toast) return;
+    one('[data-report-toast-copy]').textContent = copy;
+    toast.hidden = false;
+    clearTimeout(window.reportToastTimer);
+    window.reportToastTimer = setTimeout(() => { toast.hidden = true; }, 2600);
+};
+const reportCards = all('[data-report-card]');
+const filterReportCatalog = () => {
+    const query = one('[data-report-search]')?.value.toLowerCase().trim() || '';
+    const category = one('[data-report-category][aria-pressed="true"]')?.dataset.reportCategory || 'all';
+    let visible = 0;
+    reportCards.forEach((card) => { card.hidden = !card.textContent.toLowerCase().includes(query) || category !== 'all' && card.dataset.category !== category; if (!card.hidden) visible += 1; });
+    if (one('[data-report-empty]')) one('[data-report-empty]').hidden = visible > 0;
+};
+one('[data-report-search]')?.addEventListener('input', filterReportCatalog);
+all('[data-report-category]').forEach((button) => button.addEventListener('click', () => {
+    all('[data-report-category]').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    filterReportCatalog();
+}));
+all('[data-report-export]').forEach((button) => button.addEventListener('click', () => showReportToast(`Export ${button.dataset.reportExport} siap diunduh (simulasi).`)));
+all('[data-schedule-report]').forEach((button) => button.addEventListener('click', () => showReportToast('Jadwal internal report ditambahkan (simulasi).')));
+all('[data-saved-filter]').forEach((button) => button.addEventListener('click', () => showReportToast('Saved filter dibuka (simulasi).')));
+one('[data-report-table-search]')?.addEventListener('input', (event) => {
+    const query = event.currentTarget.value.toLowerCase().trim();
+    all('[data-report-row]').forEach((row) => { row.hidden = !row.textContent.toLowerCase().includes(query); });
+});
+all('[data-report-demo-state]').forEach((button) => button.addEventListener('click', () => {
+    const panel = one('[data-report-state-panel]'), state = button.dataset.reportDemoState;
+    panel.hidden = false;
+    panel.innerHTML = `<span class="material-symbols-rounded">${state === 'loading' ? 'hourglass_top' : state === 'error' ? 'cloud_off' : state === 'no-access' ? 'lock' : 'inbox'}</span><h2>${state === 'no-access' ? 'No-access' : state[0].toUpperCase()+state.slice(1)}</h2><p>State laporan prototype untuk QA.</p>`;
+    panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}));
+const auditRows = all('[data-audit-row]');
+one('[data-audit-search]')?.addEventListener('input', (event) => {
+    const query = event.currentTarget.value.toLowerCase().trim(); let visible = 0;
+    auditRows.forEach((row) => { row.hidden = !row.textContent.toLowerCase().includes(query); if (!row.hidden) visible += 1; });
+    one('[data-audit-empty]').hidden = visible > 0;
+});
+auditRows.forEach((row) => row.addEventListener('click', () => {
+    auditRows.forEach((item) => item.removeAttribute('aria-current')); row.setAttribute('aria-current','true');
+    const e = JSON.parse(row.dataset.event), detail = one('[data-audit-detail]');
+    one('header .eyebrow',detail).textContent = `Detail audit · ${e[0]}`;
+    one('header h2',detail).textContent = e[2];
+    const dd = all('.audit-metadata dd',detail); [ `${e[7]} · Timestamp`, `${e[3]} · Actor`, `${e[4]} · ${e[5]}`, 'Area Barat / Unit Distribusi', e[8], e[6] ].forEach((x,i)=>{if(dd[i])dd[i].textContent=x;});
+    one('.audit-diff .before b',detail).textContent=e[10]; one('.audit-diff .after b',detail).textContent=e[11]; one('.audit-reason blockquote',detail).textContent=e[9];
+}));
+one('[data-audit-reset]')?.addEventListener('click', () => { if(one('[data-audit-search]')) one('[data-audit-search]').value=''; auditRows.forEach(r=>r.hidden=false); one('[data-audit-empty]').hidden=true; });
 
 all('[data-dashboard-filter]').forEach((control) => control.addEventListener('change', () => {
     const header = one('.dashboard-page-header .eyebrow');

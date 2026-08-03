@@ -2,6 +2,20 @@
 
 use Illuminate\Support\Facades\Route;
 
+Route::view('/account', 'account.index', ['prototype' => config('prototype')])->name('prototype.account');
+Route::view('/flows', 'flows.matrix', ['prototype' => config('prototype'), 'flow' => 'catalog'])->name('prototype.flows');
+Route::view('/flows/{flow}', 'flows.matrix', ['prototype' => config('prototype')])->name('prototype.flows.show');
+
+Route::get('/demo/error/{code}', function (int $code) {
+    abort_unless(in_array($code, [403, 404, 419, 500, 503], true), 404);
+    return response()->view('errors.prototype', ['code' => $code], $code);
+});
+
+Route::get('/access-state/{state}', function (string $state) {
+    abort_unless(in_array($state, ['reassigned', 'revoked'], true), 404);
+    return response()->view('errors.access-state', ['state' => $state], $state === 'revoked' ? 403 : 200);
+});
+
 Route::view('/', 'welcome', [
     'prototype' => config('prototype'),
 ])->name('prototype.home');
@@ -65,6 +79,16 @@ foreach ([
 ] as $uri => $adminPage) {
     Route::view($uri, 'admin.configuration', ['prototype' => config('prototype'), 'adminPage' => $adminPage])
         ->name('prototype.admin.'.$adminPage);
+}
+
+foreach ([
+    '/reports' => 'catalog',
+    '/reports/tasks' => 'tasks',
+    '/reports/sla' => 'sla',
+    '/audit' => 'audit',
+] as $uri => $reportPage) {
+    Route::view($uri, 'reports.workspace', ['prototype' => config('prototype'), 'reportPage' => $reportPage])
+        ->name('prototype.reports.'.$reportPage);
 }
 
 foreach ([
